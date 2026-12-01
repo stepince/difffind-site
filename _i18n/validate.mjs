@@ -142,7 +142,7 @@ export function validateSite(ctx = makeCtx()) {
       const h = attr(t, 'href') || '';
       if (/app\.difffind\.com/i.test(h) && !h.startsWith(`${APP_URL}/`)) err(rel, `app link must start with ${APP_URL}/: ${h}`);
       if (new RegExp(`${APP_URL.replace(/\./g, '\\.')}/(?:${Object.keys(LANGUAGES).join('|')})(?:/|$)`).test(h)) err(rel, `app link must not be localized: ${h}`);
-      if (/data-app-link/.test(t) && !new RegExp(`^${APP_URL.replace(/\./g, '\\.')}/(\\?inputType=(file|url|curl|plain))?$`).test(h)) err(rel, `unexpected app link target: ${h}`);
+      if (/data-app-link/.test(t) && !new RegExp(`^${APP_URL.replace(/\./g, '\\.')}/(\\?inputType=(file|url|curl|plain|gdrive))?$`).test(h)) err(rel, `unexpected app link target: ${h}`);
     }
 
     // links and assets resolve

@@ -9,6 +9,9 @@
 - [PDF Comparison](https://difffind.com/pdf-compare/)
 - [Word Comparison](https://difffind.com/word-compare/): compare two Word (.docx) documents
 - [Excel Comparison](https://difffind.com/excel-compare/): XLS and XLSX
+- [Google Sheets Compare](https://difffind.com/google-sheets-compare/): compare two Google Sheets by sharing link, all worksheets
+- [Google Docs Compare](https://difffind.com/google-docs-compare/): compare two Google Docs by sharing link
+- [Google Drive Compare](https://difffind.com/google-drive-compare/): compare Google Drive files without downloading them
 - [JSON Compare](https://difffind.com/json-compare/), [YAML Compare](https://difffind.com/yaml-compare/), [CSV Compare](https://difffind.com/csv-compare/)
 - [XML Compare](https://difffind.com/xml-compare/): compare two XML files
 - [API Compare](https://difffind.com/api-compare/)

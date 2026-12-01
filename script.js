@@ -11,7 +11,7 @@ const APP_URL = 'https://app.difffind.com';
 // named-target reuse entirely. Safe to omit since app.difffind.com is our
 // own trusted domain.
 const APP_WINDOW_TARGET = 'difffind-app';
-// data-app-input="file" (or url/curl/plain) opens the app with that input
+// data-app-input="file" (or url/curl/gdrive/plain) opens the app with that input
 // type preselected via ?inputType=... — used by the PDF/Excel pages.
 document.querySelectorAll('[data-app-link]').forEach(link => {
   const inputType = link.dataset.appInput;
