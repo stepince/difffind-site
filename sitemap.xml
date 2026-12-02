@@ -56,9 +56,60 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/pdf-compare/"/>
   </url>
   <url><loc>https://difffind.com/excel-compare/</loc><lastmod>2026-10-19</lastmod></url>
-  <url><loc>https://difffind.com/google-sheets-compare/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://difffind.com/google-docs-compare/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://difffind.com/google-drive-compare/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://difffind.com/google-sheets-compare/</loc><lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/google-sheets-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/google-sheets-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/google-sheets-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/google-sheets-compare/"/>
+  </url>
+  <url><loc>https://difffind.com/es/google-sheets-compare/</loc><lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/google-sheets-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/google-sheets-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/google-sheets-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/google-sheets-compare/"/>
+  </url>
+  <url><loc>https://difffind.com/pt-br/google-sheets-compare/</loc><lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/google-sheets-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/google-sheets-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/google-sheets-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/google-sheets-compare/"/>
+  </url>
+  <url><loc>https://difffind.com/google-docs-compare/</loc><lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/google-docs-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/google-docs-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/google-docs-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/google-docs-compare/"/>
+  </url>
+  <url><loc>https://difffind.com/es/google-docs-compare/</loc><lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/google-docs-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/google-docs-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/google-docs-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/google-docs-compare/"/>
+  </url>
+  <url><loc>https://difffind.com/pt-br/google-docs-compare/</loc><lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/google-docs-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/google-docs-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/google-docs-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/google-docs-compare/"/>
+  </url>
+  <url><loc>https://difffind.com/google-drive-compare/</loc><lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/google-drive-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/google-drive-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/google-drive-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/google-drive-compare/"/>
+  </url>
+  <url><loc>https://difffind.com/es/google-drive-compare/</loc><lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/google-drive-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/google-drive-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/google-drive-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/google-drive-compare/"/>
+  </url>
+  <url><loc>https://difffind.com/pt-br/google-drive-compare/</loc><lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/google-drive-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/google-drive-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/google-drive-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/google-drive-compare/"/>
+  </url>
   <url><loc>https://difffind.com/word-compare/</loc><lastmod>2026-10-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/word-compare/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/word-compare/"/>
