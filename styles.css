@@ -119,3 +119,8 @@
 .lang-menu summary,.lang-menu-links a{white-space:nowrap}
 @media(min-width:901px){html[lang="pt-BR"] .header nav{gap:12px;font-size:12.5px}}
 .example-table{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 12px}.example-table th,.example-table td{border:1px solid var(--line);padding:10px 12px;text-align:left}.example-table thead th{background:#f3f6fa}.example-table td:nth-child(2){background:#fdecec}.example-table td:nth-child(3){background:#e8f6ec}
+#consent-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;max-width:720px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 16px;background:#fff;color:#1b1f2a;border:1px solid #d6dae3;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.18);font-size:14px}
+#consent-banner p{flex:1 1 280px;margin:0}
+#consent-banner a{text-decoration:underline;color:inherit}
+#consent-banner button{cursor:pointer;font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #c3c8d4;background:#fff;color:#1b1f2a}
+#consent-banner button.primary{background:#1b1f2a;color:#fff;border-color:#1b1f2a}

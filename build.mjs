@@ -32,6 +32,11 @@ for (const file of ['index.html', 'privacy.html', 'terms.html', 'self-hosted.htm
   await writeFile('dist/script.js', result.code);
 }
 
+{
+  const result = await minifyJs(await readFile('analytics.js', 'utf8'));
+  await writeFile('dist/analytics.js', result.code);
+}
+
 // Already hand-minified to one line — passed through as-is rather than
 // pulling in a CSS minifier for a file that's already compact.
 await cp('styles.css', 'dist/styles.css');
