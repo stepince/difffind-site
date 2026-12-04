@@ -200,6 +200,8 @@ export function renderPage(ctx, lang, page) {
     `<meta name="twitter:image" content="${og}">`,
     `<script type="application/ld+json">${structuredData(lang, page, meta, body)}</script>`,
     `<link rel="stylesheet" href="/styles.css">`,
+    `<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NHRCJ6VD"></script>`,
+    `<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());</script>`,
     `<script src="/script.js" defer></script>`,
   ].join('\n  ');
   const mainAttrs = `id="main"${page.mainClass ? ` class="${page.mainClass}"` : ''}`;
