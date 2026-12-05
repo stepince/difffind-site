@@ -46,6 +46,62 @@
   <main id="main" class="feature-page">
     <section class="hero wrap feature-hero"><p class="eyebrow"><span class="brand-inline"><span class="diff-part">Diff</span><span class="find-part">Find</span></span> FEATURES</p><h1>Compare Two Google Sheets Online — Every Worksheet, No Downloads</h1><p class="hero-copy">Paste two Google Sheets sharing links and <span class="brand-inline"><span class="diff-part">Diff</span><span class="find-part">Find</span></span> compares the latest version of each, worksheet by worksheet. There is nothing to download or upload: it works as a Google Sheets diff tool for a spreadsheet you are still editing.</p><div class="hero-actions"><a class="button" data-app-link data-app-input="gdrive" rel="nofollow" href="https://app.difffind.com/?inputType=gdrive">Try DiffFind</a></div></section>
     <section class="workflow section"><div class="wrap"><h2>How it works</h2><div class="steps"><article><span>01</span><h3>Paste both links.</h3><p>Choose Google Drive for Before and After and paste each sheet's sharing link.</p></article><article><span>02</span><h3>Compare every worksheet.</h3><p><span class="brand-inline"><span class="diff-part">Diff</span><span class="find-part">Find</span></span> exports each sheet with all its worksheets and compares them with the same engine as <a href="/excel-compare/">Excel comparison</a>.</p></article><article><span>03</span><h3>Edit, refresh, compare again.</h3><p>Changed something in Google Sheets? Press Refresh and compare — no need to paste the links again.</p></article></div></div></section>
+<section class="wrap section feature-examples"><form class="quick-diff" id="gdriveDemo" aria-labelledby="gdriveDemoTitle" data-example-before="https://docs.google.com/spreadsheets/d/1dW2dWzPmOZyO6q_5PzKefRERym_5saFOty5x6aTL51o/edit?usp=drive_link" data-example-after="https://docs.google.com/spreadsheets/d/1CqRVCWl-BzGhTouorboPT06422ymmwFKPIe7dkWxnDw/edit?usp=drive_link">
+        <div class="quick-diff-head"><h2 id="gdriveDemoTitle">Try a quick Google Sheets compare</h2><span class="quick-diff-tools"><button type="button" class="quick-link" id="gdriveExample">Load example</button><button type="button" class="quick-link" id="gdriveClear">Clear</button></span></div>
+        <div class="quick-diff-grid">
+          <label><span class="quick-label"><i class="dot old"></i>BEFORE</span><textarea id="gdriveBefore" rows="3" spellcheck="false" placeholder="Paste a Google Sheets link"></textarea></label>
+          <label><span class="quick-label"><i class="dot new"></i>AFTER</span><textarea id="gdriveAfter" rows="3" spellcheck="false" placeholder="Paste another Google Sheets link"></textarea></label>
+        </div>
+        <div class="quick-diff-actions"><button type="submit" class="button">Retrieve and compare <span aria-hidden="true">&rarr;</span></button><p class="quick-status" id="gdriveMsg" role="status" aria-live="polite"></p></div>
+        <p class="quick-note">Your links go to the <span class="brand-inline"><span class="diff-part">Diff</span><span class="find-part">Find</span></span> app only when you click Retrieve and compare. The app retrieves both files from Google, so you may be asked to sign in to Google if they are not shared publicly. Nothing is stored on this page.</p>
+      </form>
+<script>
+(function () {
+  var form = document.getElementById('gdriveDemo');
+  if (!form) return;
+  var APP = ['localhost', '127.0.0.1'].indexOf(location.hostname) >= 0 ? 'http://localhost:3222' : 'https://app.difffind.com';
+  var beforeEl = document.getElementById('gdriveBefore');
+  var afterEl = document.getElementById('gdriveAfter');
+  var msg = document.getElementById('gdriveMsg');
+  function b64url(bytes) {
+    var bin = '';
+    for (var i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  async function encode(payload) {
+    var bytes = new TextEncoder().encode(JSON.stringify(payload));
+    if (typeof CompressionStream === 'function') {
+      var stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
+      return 'gz.' + b64url(new Uint8Array(await new Response(stream).arrayBuffer()));
+    }
+    return 'raw.' + b64url(bytes);
+  }
+  document.getElementById('gdriveExample').addEventListener('click', function () {
+    beforeEl.value = form.dataset.exampleBefore;
+    afterEl.value = form.dataset.exampleAfter;
+    msg.textContent = '';
+  });
+  document.getElementById('gdriveClear').addEventListener('click', function () {
+    beforeEl.value = '';
+    afterEl.value = '';
+    msg.textContent = '';
+    beforeEl.focus();
+  });
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    msg.textContent = '';
+    var before = beforeEl.value.trim();
+    var after = afterEl.value.trim();
+    if (!before || !after) { msg.textContent = 'Paste a Google Sheets link on each side, or click Load example.'; return; }
+    try {
+      // Fragment, not query string: never sent to a server and cleared by the app once read.
+      window.location.assign(APP + '/#handoff=' + await encode({ v: 1, loader: 'url', before: before, after: after }));
+    } catch (err) {
+      msg.textContent = 'Could not prepare your links.';
+    }
+  });
+})();
+</script></section>
     <section class="wrap section feature-examples"><h2>See an example</h2><p class="example-caption">Example: a budget sheet with one changed cell.</p><article class="feature-example"><h3>Same "Budget" worksheet, Before vs After</h3><div class="preview"><table class="example-table"><thead><tr><th>Item</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Q3 marketing</td><td>12,000</td><td>14,500</td></tr><tr><td>Q3 tools</td><td>3,200</td><td>3,200</td></tr><tr><td>Total (formula)</td><td>=SUM(B2:B3)</td><td>=SUM(B2:B3)</td></tr></tbody></table><div class="example-note">Changed values are highlighted in the Before and After views; unchanged cells stay quiet.</div></div></article></section>
     <section class="wrap feature-usefulness"><h2>Sharing permissions and privacy</h2><p>Compare documents directly from Google Drive without downloading them to your computer. For links that anyone with the link can open, the file must allow viewing <em>and</em> downloading by the recipient. <span class="brand-inline"><span class="diff-part">Diff</span><span class="find-part">Find</span></span> does not sign in to Google on your behalf and does not bypass Google's access or download restrictions. If a file needs additional permissions, you will be asked to upload it directly instead.</p><p>Avoid making confidential documents public just to compare them. Retrieved files are processed in memory and are not stored on the <span class="brand-inline"><span class="diff-part">Diff</span><span class="find-part">Find</span></span> server. See the <a href="/privacy.html">privacy policy</a>.</p></section>
     <section class="wrap feature-usefulness"><h2>Why Google Sheets Compare is useful</h2><p>Use it to review a budget that several people edit, check a price list against last week's copy, or confirm which rows changed between a master sheet and a working copy.</p><p>The comparison covers every worksheet, rows, columns, cell values and formulas as they appear in the exported workbook, and AI-powered semantic comparison can help explain what a change means.</p><p>Comparing downloaded files instead? See <a href="/excel-compare/">Excel Comparison</a> or <a href="/csv-compare/">CSV Compare</a>. For documents, see <a href="/google-docs-compare/">Google Docs Compare</a>, and for PDFs and other Drive files see <a href="/google-drive-compare/">Google Drive Compare</a>.</p></section>

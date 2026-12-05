@@ -47,6 +47,62 @@
   <main id="main" class="feature-page">
 <section class="hero wrap feature-hero"><p class="eyebrow">RECURSOS DO <span class="brand-inline"><span class="diff-part">Diff</span><span class="find-part">Find</span></span></p><h1>Compare duas Google Sheets online: todas as planilhas, sem downloads</h1><p class="hero-copy">Cole dois links de compartilhamento do Google Sheets e o <span class="brand-inline"><span class="diff-part">Diff</span><span class="find-part">Find</span></span> compara a versão mais recente de cada um, planilha por planilha. Não há nada para baixar nem enviar: funciona como uma ferramenta de diff de Google Sheets para uma planilha que você ainda está editando.</p><div class="hero-actions"><a class="button" data-app-link data-app-input="gdrive" rel="nofollow" href="https://app.difffind.com/?inputType=gdrive">Experimentar o DiffFind</a></div></section>
     <section class="workflow section"><div class="wrap"><h2>Como funciona</h2><div class="steps"><article><span>01</span><h3>Cole os dois links.</h3><p>Escolha Google Drive para Antes e Depois e cole o link de compartilhamento de cada planilha.</p></article><article><span>02</span><h3>Compare todas as abas.</h3><p>O <span class="brand-inline"><span class="diff-part">Diff</span><span class="find-part">Find</span></span> exporta cada planilha com todas as abas e as compara com o mesmo mecanismo da <a href="/excel-compare/">comparação de Excel</a>.</p></article><article><span>03</span><h3>Edite, atualize e compare de novo.</h3><p>Alterou algo no Google Sheets? Clique em Atualizar e comparar: não é preciso colar os links novamente.</p></article></div></div></section>
+<section class="wrap section feature-examples"><form class="quick-diff" id="gdriveDemo" aria-labelledby="gdriveDemoTitle" data-example-before="https://docs.google.com/spreadsheets/d/1dW2dWzPmOZyO6q_5PzKefRERym_5saFOty5x6aTL51o/edit?usp=drive_link" data-example-after="https://docs.google.com/spreadsheets/d/1CqRVCWl-BzGhTouorboPT06422ymmwFKPIe7dkWxnDw/edit?usp=drive_link">
+        <div class="quick-diff-head"><h2 id="gdriveDemoTitle">Experimente uma comparação rápida do Google Sheets</h2><span class="quick-diff-tools"><button type="button" class="quick-link" id="gdriveExample">Carregar exemplo</button><button type="button" class="quick-link" id="gdriveClear">Limpar</button></span></div>
+        <div class="quick-diff-grid">
+          <label><span class="quick-label"><i class="dot old"></i>ANTES</span><textarea id="gdriveBefore" rows="3" spellcheck="false" placeholder="Cole um link do Google Sheets"></textarea></label>
+          <label><span class="quick-label"><i class="dot new"></i>DEPOIS</span><textarea id="gdriveAfter" rows="3" spellcheck="false" placeholder="Cole outro link do Google Sheets"></textarea></label>
+        </div>
+        <div class="quick-diff-actions"><button type="submit" class="button">Buscar e comparar <span aria-hidden="true">&rarr;</span></button><p class="quick-status" id="gdriveMsg" role="status" aria-live="polite"></p></div>
+        <p class="quick-note">Seus links só são enviados ao aplicativo <span class="brand-inline"><span class="diff-part">Diff</span><span class="find-part">Find</span></span> quando você clica em Buscar e comparar. O aplicativo busca os dois arquivos no Google, então pode ser pedido que você entre no Google se eles não forem públicos. Nada é armazenado nesta página. O aplicativo está disponível, por enquanto, apenas em inglês.</p>
+      </form>
+<script>
+(function () {
+  var form = document.getElementById('gdriveDemo');
+  if (!form) return;
+  var APP = ['localhost', '127.0.0.1'].indexOf(location.hostname) >= 0 ? 'http://localhost:3222' : 'https://app.difffind.com';
+  var beforeEl = document.getElementById('gdriveBefore');
+  var afterEl = document.getElementById('gdriveAfter');
+  var msg = document.getElementById('gdriveMsg');
+  function b64url(bytes) {
+    var bin = '';
+    for (var i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  async function encode(payload) {
+    var bytes = new TextEncoder().encode(JSON.stringify(payload));
+    if (typeof CompressionStream === 'function') {
+      var stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
+      return 'gz.' + b64url(new Uint8Array(await new Response(stream).arrayBuffer()));
+    }
+    return 'raw.' + b64url(bytes);
+  }
+  document.getElementById('gdriveExample').addEventListener('click', function () {
+    beforeEl.value = form.dataset.exampleBefore;
+    afterEl.value = form.dataset.exampleAfter;
+    msg.textContent = '';
+  });
+  document.getElementById('gdriveClear').addEventListener('click', function () {
+    beforeEl.value = '';
+    afterEl.value = '';
+    msg.textContent = '';
+    beforeEl.focus();
+  });
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    msg.textContent = '';
+    var before = beforeEl.value.trim();
+    var after = afterEl.value.trim();
+    if (!before || !after) { msg.textContent = 'Cole um link do Google Sheets em cada lado, ou clique em Carregar exemplo.'; return; }
+    try {
+      // Fragment, not query string: never sent to a server and cleared by the app once read.
+      window.location.assign(APP + '/#handoff=' + await encode({ v: 1, loader: 'url', before: before, after: after }));
+    } catch (err) {
+      msg.textContent = 'Não foi possível preparar os seus links.';
+    }
+  });
+})();
+</script></section>
     <section class="wrap section feature-examples"><h2>Veja um exemplo</h2><p class="example-caption">Exemplo: uma planilha de orçamento com uma célula alterada.</p><article class="feature-example"><h3>A mesma aba "Orçamento", antes e depois</h3><div class="preview"><table class="example-table"><thead><tr><th>Item</th><th>Antes</th><th>Depois</th></tr></thead><tbody><tr><td>Marketing T3</td><td>12.000</td><td>14.500</td></tr><tr><td>Ferramentas T3</td><td>3.200</td><td>3.200</td></tr><tr><td>Total (fórmula)</td><td>=SUM(B2:B3)</td><td>=SUM(B2:B3)</td></tr></tbody></table><div class="example-note">Os valores alterados aparecem destacados nas visões Antes e Depois; as células sem mudanças ficam discretas.</div></div></article></section>
     <section class="wrap feature-usefulness"><h2>Permissões de compartilhamento e privacidade</h2><p>Compare documentos diretamente do Google Drive sem baixá-los para o seu computador. Nos links que qualquer pessoa com o link pode abrir, o arquivo precisa permitir que o destinatário o visualize <em>e</em> o baixe. O <span class="brand-inline"><span class="diff-part">Diff</span><span class="find-part">Find</span></span> não faz login no Google em seu nome e não contorna as restrições de acesso ou de download do Google. Se um arquivo precisar de permissões adicionais, você será orientado a enviá-lo diretamente.</p><p>Evite tornar públicos documentos confidenciais só para compará-los. Os arquivos recuperados são processados em memória e não são armazenados no servidor do <span class="brand-inline"><span class="diff-part">Diff</span><span class="find-part">Find</span></span>. Veja a <a href="/privacy.html" lang="en" hreflang="en">política de privacidade (em inglês)</a>.</p></section>
     <section class="wrap feature-usefulness"><h2>Por que comparar Google Sheets é útil</h2><p>Use para revisar um orçamento que várias pessoas editam, conferir uma lista de preços com a cópia da semana passada ou confirmar quais linhas mudaram entre uma planilha mestre e uma cópia de trabalho.</p><p>A comparação abrange todas as abas, linhas, colunas, valores de célula e fórmulas como aparecem na pasta de trabalho exportada, e a comparação semântica com IA pode ajudar a explicar o que uma alteração significa.</p><p>Está comparando arquivos baixados? Veja a <a href="/excel-compare/">comparação de Excel</a> ou <a href="/csv-compare/">Comparar CSV</a>. Para documentos, veja <a href="/pt-br/google-docs-compare/">Comparar Google Docs</a>, e para PDFs e outros arquivos do Drive, <a href="/pt-br/google-drive-compare/">Comparar Google Drive</a>.</p></section>
