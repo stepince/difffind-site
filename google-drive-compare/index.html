@@ -46,6 +46,62 @@
   <main id="main" class="feature-page">
     <section class="hero wrap feature-hero"><p class="eyebrow"><span class="brand-inline"><span class="diff-part">Diff</span><span class="find-part">Find</span></span> FEATURES</p><h1>Compare Google Drive Files Without Downloading Them</h1><p class="hero-copy">Compare documents directly from Google Drive without downloading them to your computer. Paste two sharing links, in any mix of Google Drive, Google Workspace and local files, and <span class="brand-inline"><span class="diff-part">Diff</span><span class="find-part">Find</span></span> compares them with the same engines used for uploaded files.</p><div class="hero-actions"><a class="button" data-app-link data-app-input="gdrive" rel="nofollow" href="https://app.difffind.com/?inputType=gdrive">Try DiffFind</a></div></section>
     <section class="workflow section"><div class="wrap"><h2>How it works</h2><div class="steps"><article><span>01</span><h3>Paste the sharing links.</h3><p>Pick Google Drive for each side and paste a Drive, Docs, Sheets or Slides link.</p></article><article><span>02</span><h3>Compare.</h3><p>Spreadsheets, Word-style documents, PDFs and text files are compared with the engine for their type.</p></article><article><span>03</span><h3>Refresh when files change.</h3><p>Press Refresh and compare to re-fetch the latest version of each file and compare again.</p></article></div></div></section>
+<section class="wrap section feature-examples"><form class="quick-diff" id="gdriveDemo" aria-labelledby="gdriveDemoTitle" data-example-before="https://docs.google.com/spreadsheets/d/1pVV3NrcZm_csmB5VUip_631CLWJEiheC/edit?gid=1588352943#gid=1588352943" data-example-after="https://docs.google.com/spreadsheets/d/1c3dxpyOtlSoL0a-l-MtiDngfayDFV31j/edit?gid=957084698#gid=957084698">
+        <div class="quick-diff-head"><h2 id="gdriveDemoTitle">Try a quick Google Drive compare</h2><span class="quick-diff-tools"><button type="button" class="quick-link" id="gdriveExample">Load example</button><button type="button" class="quick-link" id="gdriveClear">Clear</button></span></div>
+        <div class="quick-diff-grid">
+          <label><span class="quick-label"><i class="dot old"></i>BEFORE</span><textarea id="gdriveBefore" rows="3" spellcheck="false" placeholder="Paste a Google Sheets, Docs or Drive link"></textarea></label>
+          <label><span class="quick-label"><i class="dot new"></i>AFTER</span><textarea id="gdriveAfter" rows="3" spellcheck="false" placeholder="Paste another Google link"></textarea></label>
+        </div>
+        <div class="quick-diff-actions"><button type="submit" class="button">Retrieve and compare <span aria-hidden="true">&rarr;</span></button><p class="quick-status" id="gdriveMsg" role="status" aria-live="polite"></p></div>
+        <p class="quick-note">Your links go to the <span class="brand-inline"><span class="diff-part">Diff</span><span class="find-part">Find</span></span> app only when you click Retrieve and compare. The app retrieves both files from Google, so you may be asked to sign in to Google if they are not shared publicly. Nothing is stored on this page.</p>
+      </form>
+<script>
+(function () {
+  var form = document.getElementById('gdriveDemo');
+  if (!form) return;
+  var APP = ['localhost', '127.0.0.1'].indexOf(location.hostname) >= 0 ? 'http://localhost:3222' : 'https://app.difffind.com';
+  var beforeEl = document.getElementById('gdriveBefore');
+  var afterEl = document.getElementById('gdriveAfter');
+  var msg = document.getElementById('gdriveMsg');
+  function b64url(bytes) {
+    var bin = '';
+    for (var i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  async function encode(payload) {
+    var bytes = new TextEncoder().encode(JSON.stringify(payload));
+    if (typeof CompressionStream === 'function') {
+      var stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
+      return 'gz.' + b64url(new Uint8Array(await new Response(stream).arrayBuffer()));
+    }
+    return 'raw.' + b64url(bytes);
+  }
+  document.getElementById('gdriveExample').addEventListener('click', function () {
+    beforeEl.value = form.dataset.exampleBefore;
+    afterEl.value = form.dataset.exampleAfter;
+    msg.textContent = '';
+  });
+  document.getElementById('gdriveClear').addEventListener('click', function () {
+    beforeEl.value = '';
+    afterEl.value = '';
+    msg.textContent = '';
+    beforeEl.focus();
+  });
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    msg.textContent = '';
+    var before = beforeEl.value.trim();
+    var after = afterEl.value.trim();
+    if (!before || !after) { msg.textContent = 'Paste a Google Drive, Docs or Sheets link on each side, or click Load example.'; return; }
+    try {
+      // Fragment, not query string: never sent to a server and cleared by the app once read.
+      window.location.assign(APP + '/#handoff=' + await encode({ v: 1, loader: 'url', before: before, after: after }));
+    } catch (err) {
+      msg.textContent = 'Could not prepare your links.';
+    }
+  });
+})();
+</script></section>
     <section class="wrap section feature-examples"><h2>See an example</h2><p class="example-caption">Example: two versions of a PDF in Drive.</p><article class="feature-example"><h3>Same file, Before vs After</h3><div class="preview"><table class="example-table"><thead><tr><th>Item</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Section 4</td><td>Delivery within 10 days</td><td>Delivery within 7 days</td></tr></tbody></table><div class="example-note">Retrieve both files from Drive and see the changed text highlighted on the rendered pages.</div></div></article></section>
     <section class="wrap feature-usefulness"><h2>Sharing permissions and privacy</h2><p>Compare documents directly from Google Drive without downloading them to your computer. For links that anyone with the link can open, the file must allow viewing <em>and</em> downloading by the recipient. <span class="brand-inline"><span class="diff-part">Diff</span><span class="find-part">Find</span></span> does not sign in to Google on your behalf and does not bypass Google's access or download restrictions. If a file needs additional permissions, you will be asked to upload it directly instead.</p><p>Avoid making confidential documents public just to compare them. Retrieved files are processed in memory and are not stored on the <span class="brand-inline"><span class="diff-part">Diff</span><span class="find-part">Find</span></span> server. See the <a href="/privacy.html">privacy policy</a>.</p></section>
     <section class="wrap feature-usefulness"><h2>Why Google Drive Compare is useful</h2><p>Supported links: Google Sheets, Google Docs, Google Slides (compared as PDF) and Drive file links such as drive.google.com/file/d/…, open?id=… and uc?id=… for PDF, Excel, Word, CSV, JSON, XML, YAML and text files.</p><p>You can compare a Drive file with a local file, or two Drive files with each other. Both sides must be the same kind of document, such as two PDFs or two spreadsheets; mismatched types are rejected with a clear message.</p><p>Looking for a specific type? See <a href="/google-sheets-compare/">Google Sheets Compare</a>, <a href="/google-docs-compare/">Google Docs Compare</a>, <a href="/pdf-compare/">PDF Comparison</a>, <a href="/excel-compare/">Excel Comparison</a> or <a href="/word-compare/">Word Comparison</a>.</p></section>
