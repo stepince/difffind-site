@@ -33,7 +33,7 @@ test('the repository as committed validates cleanly', () => {
 check('wrong canonical is reported', s => s.edit('es/pdf-compare/index.html', h => h.replace('<link rel="canonical" href="https://difffind.com/es/pdf-compare/">', '<link rel="canonical" href="https://difffind.com/pdf-compare/">')), /canonical is https:\/\/difffind\.com\/pdf-compare\/, expected .*\/es\/pdf-compare\//);
 check('missing x-default is reported', s => s.edit('es/index.html', h => h.replace(/<link rel="alternate" hreflang="x-default"[^>]*>\s*/, '')), /missing hreflang "x-default"/);
 check('non-reciprocal hreflang is reported', s => s.edit('xml-compare/index.html', h => h.replace(/<!--i18n:hreflang-->[\s\S]*?<!--\/i18n:hreflang-->/, '<!--i18n:hreflang--><!--/i18n:hreflang-->')), /xml-compare\/index\.html: has no hreflang|has hreflang|missing hreflang|not reciprocal/);
-check('hreflang on a page without a translation is reported', s => s.edit('text-compare/index.html', h => h.replace('<!--i18n:hreflang-->', '<!--i18n:hreflang--><link rel="alternate" hreflang="es" href="https://difffind.com/es/text-compare/">')), /text-compare\/index\.html: has hreflang annotations but no translated equivalent/);
+check('hreflang on a page without a translation is reported', s => s.edit('excel-compare/index.html', h => h.replace('<!--i18n:hreflang-->', '<!--i18n:hreflang--><link rel="alternate" hreflang="es" href="https://difffind.com/es/excel-compare/">')), /excel-compare\/index\.html: has hreflang annotations but no translated equivalent/);
 check('hreflang to the wrong URL is reported', s => s.edit('es/word-compare/index.html', h => h.replace('hreflang="es" href="https://difffind.com/es/word-compare/"', 'hreflang="es" href="https://difffind.com/es/word-compare"')), /hreflang "es" points to/);
 check('sitemap missing a published URL is reported', s => s.edit('sitemap.xml', x => x.replace(/<url><loc>https:\/\/difffind\.com\/es\/url-compare\/<\/loc>[\s\S]*?<\/url>\n/, '')), /sitemap\.xml: missing published URL https:\/\/difffind\.com\/es\/url-compare\//);
 check('sitemap with an unpublished language is reported', s => s.edit('sitemap.xml', x => x.replace('</urlset>', '  <url><loc>https://difffind.com/de/</loc><lastmod>2026-10-20</lastmod></url>\n</urlset>')), /sitemap\.xml: unexpected URL.*\/de\//);
@@ -73,7 +73,7 @@ test('a second language rolls out with only config, locale and content files', (
 test('a partially translated optional page is published only where it exists', () => {
   const s = scratch();
   try {
-    assert.equal(readFileSync(join(s.root, 'text-compare/index.html'), 'utf8').includes('rel="alternate" hreflang="es"'), false);
-    assert.equal(readFileSync(join(s.root, 'sitemap.xml'), 'utf8').includes('/es/text-compare/'), false);
+    assert.equal(readFileSync(join(s.root, 'excel-compare/index.html'), 'utf8').includes('rel="alternate" hreflang="es"'), false);
+    assert.equal(readFileSync(join(s.root, 'sitemap.xml'), 'utf8').includes('/es/excel-compare/'), false);
   } finally { s.done(); }
 });

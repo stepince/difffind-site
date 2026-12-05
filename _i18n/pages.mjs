@@ -6,7 +6,7 @@ const feature = (slug, lastmod, extra = {}) => ({ key: slug, path: `/${slug}/`, 
 
 export const PAGES = [
   { key: 'home', path: '/', source: 'index.html', lastmod: '2026-12-05', mainClass: '', sitemap: true },
-  feature('text-compare', '2026-10-19'),
+  feature('text-compare', '2026-12-05'),
   feature('semantic-diff', '2026-10-19'),
   feature('pdf-compare', '2026-10-19', { ogImage: 'assets/app-preview-pdf.png' }),
   feature('excel-compare', '2026-10-19'),
