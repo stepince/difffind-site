@@ -128,7 +128,24 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/word-compare/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/word-compare/"/>
   </url>
-  <url><loc>https://difffind.com/json-compare/</loc><lastmod>2026-11-01</lastmod></url>
+  <url><loc>https://difffind.com/json-compare/</loc><lastmod>2026-11-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/json-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/json-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/json-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/json-compare/"/>
+  </url>
+  <url><loc>https://difffind.com/es/json-compare/</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/json-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/json-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/json-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/json-compare/"/>
+  </url>
+  <url><loc>https://difffind.com/pt-br/json-compare/</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/json-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/json-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/json-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/json-compare/"/>
+  </url>
   <url><loc>https://difffind.com/yaml-compare/</loc><lastmod>2026-11-01</lastmod></url>
   <url><loc>https://difffind.com/xml-compare/</loc><lastmod>2026-11-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/xml-compare/"/>
