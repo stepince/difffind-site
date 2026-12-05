@@ -1,0 +1,63 @@
+<!--meta
+{
+  "title": "Comparar YAML: revise cada alteração de configuração | DiffFind",
+  "description": "Compare arquivos YAML e veja quais configurações foram adicionadas, removidas ou alteradas em arquivos de configuração e implantação, com diff determinístico.",
+  "appName": "DiffFind Comparar YAML",
+  "breadcrumb": "Comparar YAML",
+  "lastmod": "2026-12-05"
+}
+-->
+    <section class="hero wrap feature-hero"><p class="eyebrow">RECURSOS DO {{brand}}</p><h1>Comparar YAML: revise cada alteração de configuração</h1><p class="hero-copy">Cole duas versões de um arquivo YAML e veja exatamente o que mudou. O {{brand}} compara a estrutura do documento, então configurações alteradas, chaves adicionadas e entradas removidas ficam fáceis de revisar. O resultado é um diff de YAML claro e confiável, porque é determinístico.</p><div class="hero-actions"><a class="button" data-app-link rel="nofollow" href="https://app.difffind.com/">Experimentar o DiffFind</a></div></section>
+    <section class="workflow section"><div class="wrap"><h2>Como funciona</h2><div class="steps"><article><span>01</span><h3>Adicione seus dois arquivos YAML.</h3><p>Cole-os, carregue um arquivo ou traga-os de uma URL ou de um comando cURL.</p></article><article><span>02</span><h3>Compare a estrutura.</h3><p>Detecte o formato automaticamente ou escolha YAML e execute a comparação.</p></article><article><span>03</span><h3>Revise cada alteração.</h3><p>Inspecione os valores adicionados, removidos e alterados.</p></article></div></div></section>
+    <section class="wrap section feature-examples"><form class="quick-diff" id="quickDiff" action="https://app.difffind.com/" method="get" aria-labelledby="quickDiffTitle" data-example-before="replicas: 2&#10;image: web:1.4.0&#10;env: staging" data-example-after="replicas: 4&#10;image: web:1.5.0&#10;env: production" data-open-label="Abrir o DiffFind" data-msg-empty="Cole algum texto em Antes e/ou Depois primeiro." data-msg-too-large="Esse texto é grande demais para ser enviado daqui. Cole-o diretamente no aplicativo." data-msg-failed="Não foi possível preparar o seu texto." data-msg-file-binary="Esse arquivo não parece ser de texto simples." data-msg-file-big="Esse arquivo é grande demais (máximo de 5 MB)." data-msg-file-read="Não foi possível ler esse arquivo.">
+        <div class="quick-diff-head"><h2 id="quickDiffTitle">Experimente uma comparação rápida de YAML</h2><span class="quick-diff-tools"><button type="button" class="quick-link" id="quickExample">Carregar exemplo</button><button type="button" class="quick-link" id="quickClear">Limpar</button></span></div>
+        <div class="quick-diff-grid">
+          <label><span class="quick-label-row"><span class="quick-label"><i class="dot old"></i>ANTES</span><button type="button" class="quick-link quick-open" data-file-input="quickBeforeFile"><svg class="quick-open-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10.5V2.5M5 5.5l3-3 3 3M2.5 10v2.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V10"/></svg>Abrir arquivo</button></span><textarea id="quickBefore" rows="8" spellcheck="false" placeholder="Cole o YAML original"></textarea></label>
+          <label><span class="quick-label-row"><span class="quick-label"><i class="dot new"></i>DEPOIS</span><button type="button" class="quick-link quick-open" data-file-input="quickAfterFile"><svg class="quick-open-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10.5V2.5M5 5.5l3-3 3 3M2.5 10v2.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V10"/></svg>Abrir arquivo</button></span><textarea id="quickAfter" rows="8" spellcheck="false" placeholder="Cole o YAML alterado"></textarea></label>
+        </div>
+        <input type="file" class="quick-file" id="quickBeforeFile" data-target="quickBefore" accept=".yaml,.yml,.txt,.log,text/*,application/x-yaml" hidden>
+        <input type="file" class="quick-file" id="quickAfterFile" data-target="quickAfter" accept=".yaml,.yml,.txt,.log,text/*,application/x-yaml" hidden>
+        <div class="quick-diff-actions"><button type="submit" class="button">Encontrar diferenças <span aria-hidden="true">&rarr;</span></button><p class="quick-status" id="quickStatus" role="status" aria-live="polite"></p></div>
+        <p class="quick-note">Seu texto só é enviado ao aplicativo {{brand}} quando você clica em Encontrar diferenças. Nada é armazenado nesta página. O aplicativo está disponível, por enquanto, apenas em inglês.</p>
+      </form></section>
+    <section class="wrap feature-usefulness"><h2>Por que comparar YAML é útil</h2><p>Use a comparação de YAML para revisar manifestos de implantação, pipelines de CI, configurações de aplicativos e arquivos de infraestrutura antes de publicá-los.</p><p>Uma pequena alteração em um valor pode mudar o comportamento. Ver exatamente quais valores mudaram ajuda você a detectar isso antes que chegue à produção.</p><p>Também é possível comparar documentos com <a href="/json-compare/">Comparar JSON</a>, <a href="/xml-compare/">Comparar XML</a> e <a href="/csv-compare/">Comparar CSV</a>, ou começar com <a href="/text-compare/">Comparar texto</a>.</p><p>A comparação de YAML ajuda com Kubernetes, CI e configurações de aplicativos. Veja também o <a href="/json-compare/">diff de JSON</a> para payloads de API e o <a href="/text-compare/">diff de texto</a> para arquivos brutos.</p></section>
+    <section class="wrap feature-usefulness" id="example"><h2>Exemplo: um Deployment do Kubernetes antes e depois</h2><p>Um exemplo ilustrativo, antes e depois, de um manifesto Deployment do Kubernetes.</p><div class="curl-example"><div><h3>Antes</h3><pre class="example-code" tabindex="0" aria-label="YAML antes">apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 2
+  template:
+    spec:
+      containers:
+        - name: web
+          image: registry.example.com/web:1.4.0
+          env:
+            - name: LOG_LEVEL
+              value: info
+          resources:
+            limits:
+              memory: 256Mi
+              cpu: 250m</pre></div><div><h3>Depois</h3><pre class="example-code" tabindex="0" aria-label="YAML depois">apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 4
+  template:
+    spec:
+      containers:
+        - name: web
+          image: registry.example.com/web:1.5.2
+          env:
+            - name: LOG_LEVEL
+              value: debug
+            - name: FEATURE_CHECKOUT_V2
+              value: &quot;true&quot;
+          resources:
+            limits:
+              memory: 512Mi</pre></div></div><h3>O que a comparação informa</h3><ul class="check-list"><li>A <code>image</code> do contêiner mudou de <code>web:1.4.0</code> para <code>web:1.5.2</code>.</li><li><code>replicas</code> mudou de <code>2</code> para <code>4</code>.</li><li>A variável de ambiente <code>LOG_LEVEL</code> mudou de <code>info</code> para <code>debug</code>.</li><li>Uma nova variável de ambiente, <code>FEATURE_CHECKOUT_V2</code>, foi adicionada.</li><li>O limite de memória mudou de <code>256Mi</code> para <code>512Mi</code> e o limite de <code>cpu</code> foi removido.</li></ul><p>Use <strong>Carregar exemplo</strong> acima para experimentar uma comparação semelhante. A <a href="/semantic-diff/">análise semântica</a> opcional pode descrever o impacto de uma alteração, enquanto a lista exata acima continua sendo a fonte de verdade.</p></section>
+    <section class="wrap feature-usefulness" id="use-cases"><h2>Casos de uso</h2><ul class="check-list"><li>Comparar manifestos do Kubernetes antes de aplicar uma alteração.</li><li>Revisar alterações em pipelines de CI/CD.</li><li>Comparar configurações do Docker Compose.</li><li>Detectar divergências de configuração entre ambientes.</li><li>Revisar atualizações da configuração de infraestrutura.</li></ul><p>Para configuração em JSON ou payloads de API, use <a href="/json-compare/">Comparar JSON</a>. Para outros formatos, experimente <a href="/xml-compare/">Comparar XML</a> ou <a href="/csv-compare/">Comparar CSV</a>, ou comece com <a href="/text-compare/">Comparar texto</a>.</p></section>
+    <section class="faq wrap section" id="faq"><h2>Perguntas frequentes</h2><div class="faq-list"><div class="faq-item"><h3>Como comparar dois arquivos YAML?</h3><p>Cole os dois arquivos YAML, carregue-os de arquivos ou traga-os de uma URL ou de um comando cURL. Depois execute a comparação para ver os valores adicionados, removidos e alterados.</p></div><div class="faq-item"><h3>O DiffFind consegue comparar manifestos YAML do Kubernetes?</h3><p>Sim. Cole ou carregue as duas versões de um manifesto, como um Deployment, e revise as tags de imagem, o número de réplicas, as variáveis de ambiente e os limites de recursos que mudaram.</p></div><div class="faq-item"><h3>Como posso identificar alterações na configuração YAML?</h3><p>Execute a comparação e leia a lista de alterações. Cada chave adicionada, entrada removida e valor alterado é informado, o que facilita revisar uma alteração de configuração antes de aplicá-la.</p></div><div class="faq-item"><h3>Posso comparar arquivos YAML online?</h3><p>Sim. Cole dois arquivos YAML na comparação rápida desta página, ou abra o <a href="https://app.difffind.com/" rel="nofollow">DiffFind</a> diretamente, e execute a comparação no seu navegador.</p></div><div class="faq-item"><h3>Posso comparar configurações do Docker Compose?</h3><p>Sim. Um arquivo do Docker Compose é um arquivo YAML, então cole ou carregue duas versões e compare-as da mesma forma. O mesmo vale para definições de pipelines de CI e outras configurações YAML.</p></div></div></section>
+    <section class="wrap feature-usefulness"><h2>Prefere comparar no seu computador?</h2><p><a href="/desktop/">{{brand}} Desktop</a> para macOS e Windows é executado localmente e é gratuito. <a href="/desktop/download/">Veja as opções de download</a>.</p></section>
+    <section class="closing wrap"><div><p class="eyebrow">EXPERIMENTE COM O SEU PRÓPRIO YAML</p><h2>Descubra o que mudou no seu YAML.</h2></div><a class="button" data-app-link rel="nofollow" href="https://app.difffind.com/">Comparar YAML →</a></section>

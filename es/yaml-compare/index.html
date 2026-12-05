@@ -1,0 +1,107 @@
+<!doctype html>
+<!--!
+  Copyright (c) 2026 Stephen Ince
+  All rights reserved.
+
+  This software is licensed for personal and internal use only.
+  See the LICENSE file in the project root for full terms.
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compara archivos YAML y mira qué ajustes se añadieron, eliminaron o cambiaron en archivos de configuración y despliegue con un diff de YAML determinista.">
+  <meta name="theme-color" content="#f7fafc">
+  <title>Comparar YAML: revisa cada cambio de configuración | DiffFind</title>
+  <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://difffind.com/es/yaml-compare/">
+  <link rel="alternate" hreflang="en" href="https://difffind.com/yaml-compare/">
+  <link rel="alternate" hreflang="es" href="https://difffind.com/es/yaml-compare/">
+  <link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/yaml-compare/">
+  <link rel="alternate" hreflang="x-default" href="https://difffind.com/yaml-compare/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DiffFind">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:title" content="Comparar YAML: revisa cada cambio de configuración | DiffFind">
+  <meta property="og:description" content="Compara archivos YAML y mira qué ajustes se añadieron, eliminaron o cambiaron en archivos de configuración y despliegue con un diff de YAML determinista.">
+  <meta property="og:url" content="https://difffind.com/es/yaml-compare/">
+  <meta property="og:image" content="https://difffind.com/assets/app-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Comparar YAML: revisa cada cambio de configuración | DiffFind">
+  <meta name="twitter:description" content="Compara archivos YAML y mira qué ajustes se añadieron, eliminaron o cambiaron en archivos de configuración y despliegue con un diff de YAML determinista.">
+  <meta name="twitter:image" content="https://difffind.com/assets/app-preview.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://difffind.com/es/yaml-compare/#page","url":"https://difffind.com/es/yaml-compare/","name":"Comparar YAML: revisa cada cambio de configuración | DiffFind","description":"Compara archivos YAML y mira qué ajustes se añadieron, eliminaron o cambiaron en archivos de configuración y despliegue con un diff de YAML determinista.","inLanguage":"es","isPartOf":{"@id":"https://difffind.com/es/#site"}},{"@type":"SoftwareApplication","@id":"https://difffind.com/es/yaml-compare/#app","name":"DiffFind Comparar YAML","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://app.difffind.com/","description":"Compara archivos YAML y mira qué ajustes se añadieron, eliminaron o cambiaron en archivos de configuración y despliegue con un diff de YAML determinista."},{"@type":"FAQPage","@id":"https://difffind.com/es/yaml-compare/#faq","inLanguage":"es","mainEntity":[{"@type":"Question","name":"¿Cómo comparo dos archivos YAML?","acceptedAnswer":{"@type":"Answer","text":"Pega ambos archivos YAML, cárgalos desde archivos o tráelos desde una URL o un comando cURL. Después ejecuta la comparación para ver los valores añadidos, eliminados y modificados."}},{"@type":"Question","name":"¿Puede DiffFind comparar manifiestos YAML de Kubernetes?","acceptedAnswer":{"@type":"Answer","text":"Sí. Pega o carga las dos versiones de un manifiesto, como un Deployment, y revisa las etiquetas de imagen, el número de réplicas, las variables de entorno y los límites de recursos que cambiaron."}},{"@type":"Question","name":"¿Cómo puedo identificar los cambios en la configuración YAML?","acceptedAnswer":{"@type":"Answer","text":"Ejecuta la comparación y lee la lista de cambios. Se notifica cada clave añadida, entrada eliminada y valor modificado, lo que facilita revisar un cambio de configuración antes de aplicarlo."}},{"@type":"Question","name":"¿Puedo comparar archivos YAML en línea?","acceptedAnswer":{"@type":"Answer","text":"Sí. Pega dos archivos YAML en la comparación rápida de esta página, o abre DiffFind directamente, y ejecuta la comparación en tu navegador."}},{"@type":"Question","name":"¿Puedo comparar configuraciones de Docker Compose?","acceptedAnswer":{"@type":"Answer","text":"Sí. Un archivo de Docker Compose es un archivo YAML, así que pega o carga dos versiones y compáralas de la misma manera. Lo mismo se aplica a las definiciones de pipelines de CI y a otras configuraciones YAML."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DiffFind","item":"https://difffind.com/es/"},{"@type":"ListItem","position":2,"name":"Comparar YAML","item":"https://difffind.com/es/yaml-compare/"}]}]}</script>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/analytics.js" defer></script>
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="header wrap">
+    <a href="/es/" aria-label="Inicio de DiffFind"><img class="wordmark" src="/assets/difffind-wordmark.png" alt="DiffFind — comparación de documentos y texto con IA" width="1184" height="331"></a>
+    <nav aria-label="Navegación principal"><details class="feature-menu"><summary>Funciones</summary><div class="feature-menu-links"><a href="/text-compare/">Comparar texto</a><a href="/es/semantic-diff/">Diff semántico</a><a href="/semantic-search/">Búsqueda semántica</a><a href="/es/pdf-compare/">Comparación de PDF</a><a href="/excel-compare/">Comparación de Excel</a><a href="/es/google-sheets-compare/">Comparar Google Sheets</a><a href="/es/google-docs-compare/">Comparar Google Docs</a><a href="/es/google-drive-compare/">Comparar Google Drive</a><a href="/es/word-compare/">Comparación de Word</a><a href="/es/json-compare/">Comparar JSON</a><a href="/es/yaml-compare/">Comparar YAML</a><a href="/es/xml-compare/">Comparar XML</a><a href="/es/csv-compare/">Comparar CSV</a><a href="/es/url-compare/">Comparar URL</a><a href="/curl-compare/">Comparar cURL</a><a href="/document-compare/">Comparación de documentos</a><a href="/semantic-document-search/">Búsqueda semántica en documentos</a><a href="/api-compare/">Comparar API</a><a href="/diffchecker-alternative/">Alternativa a Diffchecker</a><a href="/es/#features">Todas las funciones</a></div></details><a href="/es/#who-its-for">Para quién es</a><a href="/es/#how-it-works">Cómo funciona</a><a href="/desktop/">Escritorio <span class="soon-pill">Próximamente</span></a><a href="/self-hosted.html">Autoalojado <span class="soon-pill">Próximamente</span></a><a href="mailto:contact@difffind.com" target="_blank" title="contact@difffind.com"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M2 7l10 7 10-7"></path></svg> Contacto</a><details class="feature-menu lang-menu"><summary aria-label="Idioma: Español"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"></path></svg> Español</summary><div class="feature-menu-links lang-menu-links"><a href="/yaml-compare/" lang="en" hreflang="en">English</a><a href="/es/yaml-compare/" lang="es" hreflang="es" aria-current="true">Español</a><a href="/pt-br/yaml-compare/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></div></details></nav>
+    <a class="button small light" data-app-link rel="nofollow" href="https://app.difffind.com/">Abrir <span class="brand-inline"><span class="diff-part">Diff</span><span class="find-part">Find</span></span> <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="main" class="feature-page">
+<section class="hero wrap feature-hero"><p class="eyebrow">FUNCIONES DE <span class="brand-inline"><span class="diff-part">Diff</span><span class="find-part">Find</span></span></p><h1>Comparar YAML: revisa cada cambio de configuración</h1><p class="hero-copy">Pega dos versiones de un archivo YAML y mira exactamente qué cambió. <span class="brand-inline"><span class="diff-part">Diff</span><span class="find-part">Find</span></span> compara la estructura del documento, así que los ajustes modificados, las claves añadidas y las entradas eliminadas son fáciles de revisar. El resultado es un diff de YAML claro y fiable, porque es determinista.</p><div class="hero-actions"><a class="button" data-app-link rel="nofollow" href="https://app.difffind.com/">Probar DiffFind</a></div></section>
+    <section class="workflow section"><div class="wrap"><h2>Cómo funciona</h2><div class="steps"><article><span>01</span><h3>Añade tus dos archivos YAML.</h3><p>Pégalos, carga un archivo o tráelos desde una URL o un comando cURL.</p></article><article><span>02</span><h3>Compara la estructura.</h3><p>Detecta el formato automáticamente o elige YAML y ejecuta la comparación.</p></article><article><span>03</span><h3>Revisa cada cambio.</h3><p>Inspecciona los valores añadidos, eliminados y modificados.</p></article></div></div></section>
+    <section class="wrap section feature-examples"><form class="quick-diff" id="quickDiff" action="https://app.difffind.com/" method="get" aria-labelledby="quickDiffTitle" data-example-before="replicas: 2&#10;image: web:1.4.0&#10;env: staging" data-example-after="replicas: 4&#10;image: web:1.5.0&#10;env: production" data-open-label="Abrir DiffFind" data-msg-empty="Pega primero algún texto en Antes y/o Después." data-msg-too-large="Es demasiado texto para enviarlo desde aquí. Pégalo directamente en la aplicación." data-msg-failed="No se pudo preparar tu texto." data-msg-file-binary="Ese archivo no parece ser de texto sin formato." data-msg-file-big="Ese archivo es demasiado grande (máximo 5 MB)." data-msg-file-read="No se pudo leer ese archivo.">
+        <div class="quick-diff-head"><h2 id="quickDiffTitle">Prueba una comparación rápida de YAML</h2><span class="quick-diff-tools"><button type="button" class="quick-link" id="quickExample">Cargar ejemplo</button><button type="button" class="quick-link" id="quickClear">Borrar</button></span></div>
+        <div class="quick-diff-grid">
+          <label><span class="quick-label-row"><span class="quick-label"><i class="dot old"></i>ANTES</span><button type="button" class="quick-link quick-open" data-file-input="quickBeforeFile"><svg class="quick-open-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10.5V2.5M5 5.5l3-3 3 3M2.5 10v2.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V10"/></svg>Abrir archivo</button></span><textarea id="quickBefore" rows="8" spellcheck="false" placeholder="Pega el YAML original"></textarea></label>
+          <label><span class="quick-label-row"><span class="quick-label"><i class="dot new"></i>DESPUÉS</span><button type="button" class="quick-link quick-open" data-file-input="quickAfterFile"><svg class="quick-open-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10.5V2.5M5 5.5l3-3 3 3M2.5 10v2.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V10"/></svg>Abrir archivo</button></span><textarea id="quickAfter" rows="8" spellcheck="false" placeholder="Pega el YAML modificado"></textarea></label>
+        </div>
+        <input type="file" class="quick-file" id="quickBeforeFile" data-target="quickBefore" accept=".yaml,.yml,.txt,.log,text/*,application/x-yaml" hidden>
+        <input type="file" class="quick-file" id="quickAfterFile" data-target="quickAfter" accept=".yaml,.yml,.txt,.log,text/*,application/x-yaml" hidden>
+        <div class="quick-diff-actions"><button type="submit" class="button">Encontrar diferencias <span aria-hidden="true">&rarr;</span></button><p class="quick-status" id="quickStatus" role="status" aria-live="polite"></p></div>
+        <p class="quick-note">Tu texto se envía a la aplicación <span class="brand-inline"><span class="diff-part">Diff</span><span class="find-part">Find</span></span> solo cuando haces clic en Encontrar diferencias. No se guarda nada en esta página. La aplicación está disponible por ahora solo en inglés.</p>
+      </form></section>
+    <section class="wrap feature-usefulness"><h2>Por qué es útil comparar YAML</h2><p>Usa la comparación de YAML para revisar manifiestos de despliegue, pipelines de CI, ajustes de aplicaciones y archivos de infraestructura antes de publicarlos.</p><p>Un pequeño cambio en un valor puede alterar el comportamiento. Ver exactamente qué valores cambiaron te ayuda a detectarlo antes de que llegue a producción.</p><p>También puedes comparar documentos con <a href="/es/json-compare/">Comparar JSON</a>, <a href="/es/xml-compare/">Comparar XML</a> y <a href="/es/csv-compare/">Comparar CSV</a>, o empezar con <a href="/text-compare/">Comparar texto</a>.</p><p>La comparación de YAML ayuda con Kubernetes, CI y configuraciones de aplicaciones. Consulta también el <a href="/es/json-compare/">diff de JSON</a> para cargas útiles de API y el <a href="/text-compare/">diff de texto</a> para archivos en bruto.</p></section>
+    <section class="wrap feature-usefulness" id="example"><h2>Ejemplo: un Deployment de Kubernetes antes y después</h2><p>Un ejemplo ilustrativo, antes y después, de un manifiesto Deployment de Kubernetes.</p><div class="curl-example"><div><h3>Antes</h3><pre class="example-code" tabindex="0" aria-label="YAML antes">apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 2
+  template:
+    spec:
+      containers:
+        - name: web
+          image: registry.example.com/web:1.4.0
+          env:
+            - name: LOG_LEVEL
+              value: info
+          resources:
+            limits:
+              memory: 256Mi
+              cpu: 250m</pre></div><div><h3>Después</h3><pre class="example-code" tabindex="0" aria-label="YAML después">apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 4
+  template:
+    spec:
+      containers:
+        - name: web
+          image: registry.example.com/web:1.5.2
+          env:
+            - name: LOG_LEVEL
+              value: debug
+            - name: FEATURE_CHECKOUT_V2
+              value: &quot;true&quot;
+          resources:
+            limits:
+              memory: 512Mi</pre></div></div><h3>Qué informa la comparación</h3><ul class="check-list"><li>La <code>image</code> del contenedor cambió de <code>web:1.4.0</code> a <code>web:1.5.2</code>.</li><li><code>replicas</code> cambió de <code>2</code> a <code>4</code>.</li><li>La variable de entorno <code>LOG_LEVEL</code> cambió de <code>info</code> a <code>debug</code>.</li><li>Se añadió una nueva variable de entorno, <code>FEATURE_CHECKOUT_V2</code>.</li><li>El límite de memoria cambió de <code>256Mi</code> a <code>512Mi</code> y se eliminó el límite de <code>cpu</code>.</li></ul><p>Usa <strong>Cargar ejemplo</strong> más arriba para probar una comparación similar. El <a href="/es/semantic-diff/">análisis semántico</a> opcional puede describir el impacto de un cambio, mientras que la lista exacta de arriba sigue siendo la fuente de verdad.</p></section>
+    <section class="wrap feature-usefulness" id="use-cases"><h2>Casos de uso</h2><ul class="check-list"><li>Comparar manifiestos de Kubernetes antes de aplicar un cambio.</li><li>Revisar los cambios en pipelines de CI/CD.</li><li>Comparar configuraciones de Docker Compose.</li><li>Detectar desviaciones de configuración entre entornos.</li><li>Revisar las actualizaciones de la configuración de infraestructura.</li></ul><p>Para la configuración en JSON o las cargas útiles de API, usa <a href="/es/json-compare/">Comparar JSON</a>. Para otros formatos, prueba <a href="/es/xml-compare/">Comparar XML</a> o <a href="/es/csv-compare/">Comparar CSV</a>, o empieza con <a href="/text-compare/">Comparar texto</a>.</p></section>
+    <section class="faq wrap section" id="faq"><h2>Preguntas frecuentes</h2><div class="faq-list"><div class="faq-item"><h3>¿Cómo comparo dos archivos YAML?</h3><p>Pega ambos archivos YAML, cárgalos desde archivos o tráelos desde una URL o un comando cURL. Después ejecuta la comparación para ver los valores añadidos, eliminados y modificados.</p></div><div class="faq-item"><h3>¿Puede DiffFind comparar manifiestos YAML de Kubernetes?</h3><p>Sí. Pega o carga las dos versiones de un manifiesto, como un Deployment, y revisa las etiquetas de imagen, el número de réplicas, las variables de entorno y los límites de recursos que cambiaron.</p></div><div class="faq-item"><h3>¿Cómo puedo identificar los cambios en la configuración YAML?</h3><p>Ejecuta la comparación y lee la lista de cambios. Se notifica cada clave añadida, entrada eliminada y valor modificado, lo que facilita revisar un cambio de configuración antes de aplicarlo.</p></div><div class="faq-item"><h3>¿Puedo comparar archivos YAML en línea?</h3><p>Sí. Pega dos archivos YAML en la comparación rápida de esta página, o abre <a href="https://app.difffind.com/" rel="nofollow">DiffFind</a> directamente, y ejecuta la comparación en tu navegador.</p></div><div class="faq-item"><h3>¿Puedo comparar configuraciones de Docker Compose?</h3><p>Sí. Un archivo de Docker Compose es un archivo YAML, así que pega o carga dos versiones y compáralas de la misma manera. Lo mismo se aplica a las definiciones de pipelines de CI y a otras configuraciones YAML.</p></div></div></section>
+    <section class="wrap feature-usefulness"><h2>¿Prefieres comparar en tu computadora?</h2><p><a href="/desktop/"><span class="brand-inline"><span class="diff-part">Diff</span><span class="find-part">Find</span></span> Desktop</a> para macOS y Windows se ejecuta de forma local y es gratuita. <a href="/desktop/download/">Consulta las opciones de descarga</a>.</p></section>
+    <section class="closing wrap"><div><p class="eyebrow">PRUÉBALO CON TU PROPIO YAML</p><h2>Descubre qué cambió en tu YAML.</h2></div><a class="button" data-app-link rel="nofollow" href="https://app.difffind.com/">Comparar YAML →</a></section>
+  </main>
+  <nav class="wrap footer-nav" aria-label="Herramientas de comparación"><span>COMPARAR</span><a href="/text-compare/">Comparar texto</a><a href="/es/semantic-diff/">Diff semántico</a><a href="/semantic-search/">Búsqueda semántica</a><a href="/es/pdf-compare/">Comparación de PDF</a><a href="/excel-compare/">Comparación de Excel</a><a href="/es/google-sheets-compare/">Comparar Google Sheets</a><a href="/es/google-docs-compare/">Comparar Google Docs</a><a href="/es/google-drive-compare/">Comparar Google Drive</a><a href="/es/word-compare/">Comparación de Word</a><a href="/es/json-compare/">Comparar JSON</a><a href="/es/yaml-compare/">Comparar YAML</a><a href="/es/xml-compare/">Comparar XML</a><a href="/es/csv-compare/">Comparar CSV</a><a href="/es/url-compare/">Comparar URL</a><a href="/curl-compare/">Comparar cURL</a><a href="/api-compare/">Comparar API</a><a href="/document-compare/">Comparación de documentos</a><a href="/semantic-document-search/">Búsqueda semántica en documentos</a><a href="/diffchecker-alternative/">Alternativa a Diffchecker</a><a href="/chrome-extension/">Extensión de Chrome</a><a href="/desktop/">Escritorio</a></nav>
+  <footer class="wrap"><a href="/es/" aria-label="Volver arriba"><img src="/assets/difffind-wordmark.png" alt="DiffFind" width="1184" height="331"></a><p>Compara más que texto. Compara significado.</p><span>© <span id="year">2026</span> <span class="brand-name">DiffFind</span> &middot; <a href="/privacy.html" lang="en" hreflang="en">Privacidad (en inglés)</a> &middot; <a href="/terms.html" lang="en" hreflang="en">Términos (en inglés)</a></span></footer>
+  <p class="wrap app-language-note">La aplicación DiffFind (app.difffind.com) está disponible por ahora solo en inglés. Este sitio web se ofrece también en español.</p>
+</body>
+</html>

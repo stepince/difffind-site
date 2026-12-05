@@ -146,7 +146,24 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/json-compare/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/json-compare/"/>
   </url>
-  <url><loc>https://difffind.com/yaml-compare/</loc><lastmod>2026-11-01</lastmod></url>
+  <url><loc>https://difffind.com/yaml-compare/</loc><lastmod>2026-11-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/yaml-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/yaml-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/yaml-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/yaml-compare/"/>
+  </url>
+  <url><loc>https://difffind.com/es/yaml-compare/</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/yaml-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/yaml-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/yaml-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/yaml-compare/"/>
+  </url>
+  <url><loc>https://difffind.com/pt-br/yaml-compare/</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/yaml-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/yaml-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/yaml-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/yaml-compare/"/>
+  </url>
   <url><loc>https://difffind.com/xml-compare/</loc><lastmod>2026-11-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/xml-compare/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/xml-compare/"/>
@@ -165,7 +182,24 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/xml-compare/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/xml-compare/"/>
   </url>
-  <url><loc>https://difffind.com/csv-compare/</loc><lastmod>2026-10-06</lastmod></url>
+  <url><loc>https://difffind.com/csv-compare/</loc><lastmod>2026-10-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/csv-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/csv-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/csv-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/csv-compare/"/>
+  </url>
+  <url><loc>https://difffind.com/es/csv-compare/</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/csv-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/csv-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/csv-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/csv-compare/"/>
+  </url>
+  <url><loc>https://difffind.com/pt-br/csv-compare/</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/csv-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/csv-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/csv-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/csv-compare/"/>
+  </url>
   <url><loc>https://difffind.com/url-compare/</loc><lastmod>2026-10-19</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/url-compare/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/url-compare/"/>
