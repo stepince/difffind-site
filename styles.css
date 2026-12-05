@@ -125,3 +125,4 @@
 #consent-banner button{cursor:pointer;font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #c3c8d4;background:#fff;color:#1b1f2a}
 #consent-banner button.primary{background:#1b1f2a;color:#fff;border-color:#1b1f2a}
 .quick-label-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.quick-label-row .quick-label{margin:0}.hero-full .quick-label-row{flex-shrink:0}
+.quick-open{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.quick-open-icon{flex-shrink:0}
