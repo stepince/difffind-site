@@ -170,6 +170,53 @@ if (quickForm) {
   }
   window.addEventListener('load', measureQuickOffset);
 
+  // Open a plain-text file into either box. Read in the browser only; nothing is uploaded until Find difference.
+  const MAX_FILE_BYTES = 5 * 1024 * 1024;
+  const fileText = {
+    binary: quickForm.dataset.msgFileBinary ?? "That doesn't look like a plain text file.",
+    big: quickForm.dataset.msgFileBig ?? 'That file is too large (5 MB maximum).',
+    read: quickForm.dataset.msgFileRead ?? 'Could not read that file.',
+  };
+  const loadTextFile = async (file, box) => {
+    setStatus('');
+    if (!file) return;
+    if (file.size > MAX_FILE_BYTES) {
+      setStatus(fileText.big);
+      return;
+    }
+    try {
+      const content = await file.text();
+      if (content.includes('\u0000')) {
+        setStatus(fileText.binary);
+        return;
+      }
+      box.value = content;
+      box.scrollTop = 0;
+    } catch (err) {
+      setStatus(fileText.read);
+    }
+  };
+  quickForm.querySelectorAll('.quick-open').forEach(button => {
+    const input = document.getElementById(button.dataset.fileInput);
+    if (!input) return;
+    button.addEventListener('click', () => input.click());
+    input.addEventListener('change', async () => {
+      await loadTextFile(input.files[0], document.getElementById(input.dataset.target));
+      input.value = '';
+    });
+  });
+  [beforeEl, afterEl].forEach(box => {
+    box.addEventListener('dragover', event => {
+      if (event.dataTransfer && Array.from(event.dataTransfer.types).includes('Files')) event.preventDefault();
+    });
+    box.addEventListener('drop', event => {
+      const file = event.dataTransfer && event.dataTransfer.files[0];
+      if (!file) return;
+      event.preventDefault();
+      loadTextFile(file, box);
+    });
+  });
+
   document.querySelector('#quickExample').addEventListener('click', () => {
     // Feature pages carry their own example in data-example-before/after.
     beforeEl.value = quickForm.dataset.exampleBefore ?? 'Payment is due within 30 days of the invoice date.\nLate payments accrue interest at 1% per month.\nEither party may terminate with 60 days notice.';

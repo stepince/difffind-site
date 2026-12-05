@@ -54,9 +54,11 @@
       <form class="quick-diff" id="quickDiff" action="https://app.difffind.com/" method="get" aria-labelledby="quickDiffTitle">
         <div class="quick-diff-head"><h2 id="quickDiffTitle">Try a quick text compare</h2><span class="quick-diff-tools"><button type="button" class="quick-link" id="quickExample">Load example</button><button type="button" class="quick-link" id="quickClear">Clear</button></span></div>
         <div class="quick-diff-grid">
-          <label><span class="quick-label"><i class="dot old"></i>BEFORE</span><textarea id="quickBefore" rows="8" spellcheck="false" placeholder="Paste the original text"></textarea></label>
-          <label><span class="quick-label"><i class="dot new"></i>AFTER</span><textarea id="quickAfter" rows="8" spellcheck="false" placeholder="Paste the changed text"></textarea></label>
+          <label><span class="quick-label-row"><span class="quick-label"><i class="dot old"></i>BEFORE</span><button type="button" class="quick-link quick-open" data-file-input="quickBeforeFile">Open file</button></span><textarea id="quickBefore" rows="8" spellcheck="false" placeholder="Paste the original text"></textarea></label>
+          <label><span class="quick-label-row"><span class="quick-label"><i class="dot new"></i>AFTER</span><button type="button" class="quick-link quick-open" data-file-input="quickAfterFile">Open file</button></span><textarea id="quickAfter" rows="8" spellcheck="false" placeholder="Paste the changed text"></textarea></label>
         </div>
+        <input type="file" class="quick-file" id="quickBeforeFile" data-target="quickBefore" accept=".txt,.md,.markdown,.log,.csv,.tsv,.json,.xml,.yaml,.yml,.html,.htm,.css,.js,.ts,.ini,.conf,.cfg,.toml,.sql,.py,text/*" hidden>
+        <input type="file" class="quick-file" id="quickAfterFile" data-target="quickAfter" accept=".txt,.md,.markdown,.log,.csv,.tsv,.json,.xml,.yaml,.yml,.html,.htm,.css,.js,.ts,.ini,.conf,.cfg,.toml,.sql,.py,text/*" hidden>
         <div class="quick-diff-actions"><button type="submit" class="button">Find difference <span aria-hidden="true">&rarr;</span></button><p class="quick-status" id="quickStatus" role="status" aria-live="polite"></p></div>
         <p class="quick-note">Your text goes to the <span class="brand-inline"><span class="diff-part">Diff</span><span class="find-part">Find</span></span> app only when you click Find difference. Nothing is stored on this page.</p>
       </form>
