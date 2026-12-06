@@ -32,6 +32,14 @@
   s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
   document.head.appendChild(s);
 
+
+  // CTA clicks: sends only the button's fixed label (data-cta) and the page path.
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-cta]') : null;
+    if (!el) return;
+    gtag('event', 'cta_click', { cta_label: el.getAttribute('data-cta'), page_path: location.pathname });
+  });
+
   function set(v) {
     write(v);
     gtag('consent', 'update', { analytics_storage: v });
