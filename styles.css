@@ -126,3 +126,6 @@
 #consent-banner button.primary{background:#1b1f2a;color:#fff;border-color:#1b1f2a}
 .quick-label-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.quick-label-row .quick-label{margin:0}.hero-full .quick-label-row{flex-shrink:0}
 .quick-open{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.quick-open-icon{flex-shrink:0}
+.hl-del,.hl-add{border-radius:4px;padding:1px 4px}.hl-del{background:#ffd9dc;color:#a83844;text-decoration:line-through}.hl-add{background:#d3f3e4;color:#04704f;font-weight:600}
+.clause-compare p.clause{margin:0;font-size:16px;line-height:1.7;color:var(--ink)}
+.example-label{font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#5a6d7e;margin:20px 0 4px}

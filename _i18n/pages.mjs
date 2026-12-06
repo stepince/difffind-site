@@ -26,6 +26,7 @@ export const PAGES = [
   feature('semantic-document-search', '2026-10-06'),
   feature('diffchecker-alternative', '2026-10-06'),
   feature('legal-document-comparison', '2026-12-06', { ogImage: 'assets/app-preview-pdf.png' }),
+  feature('financial-document-comparison', '2026-12-07', { ogImage: 'assets/app-preview-xlsx.png' }),
   { key: 'self-hosted', path: '/self-hosted.html', source: 'self-hosted.html', lastmod: '2026-10-21', mainClass: '', sitemap: true },
   feature('chrome-extension', '2026-10-06'),
   { key: 'desktop', path: '/desktop/', source: 'desktop/index.html', lastmod: '2026-10-25', mainClass: '', sitemap: true },
