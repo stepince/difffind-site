@@ -2,6 +2,7 @@
   "languageLabel": "Idioma",
   "skip": "Saltar al contenido",
   "homeAria": "Inicio de DiffFind",
+  "orgDescription": "DiffFind crea software de comparación que muestra qué cambió en textos, documentos, PDF, API y datos estructurados, mediante un diff determinista y análisis semántico con IA.",
   "wordmarkAlt": "DiffFind — comparación de documentos y texto con IA",
   "openApp": "Abrir",
   "badgesLabel": "Destacado en",

@@ -108,7 +108,12 @@ export const textOf = html => html.replace(/<[^>]+>/g, '').replace(/&(#x?[0-9a-f
 export function faqItems(body) {
   return [...body.matchAll(/<div class="faq-item"><h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p><\/div>/g)].map(m => ({ q: textOf(m[1]), a: textOf(m[2]) }));
 }
-function structuredData(lang, page, meta, body) {
+// Same entity (@id) as the Organization in the English index.html.
+function organizationNode(description) {
+  const email = 'contact@difffind.com';
+  return { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'DiffFind', url: `${SITE}/`, logo: `${SITE}/assets/difffind-icon.png`, description, email, contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email } };
+}
+function structuredData(lang, page, meta, body, locale) {
   const url = pageUrl(lang, page);
   const hl = LANGUAGES[lang].hreflang;
   const faq = faqItems(body);
@@ -117,6 +122,7 @@ function structuredData(lang, page, meta, body) {
   let graph;
   if (page.key === 'home') {
     graph = [
+      organizationNode(locale.orgDescription),
       { '@type': 'WebSite', '@id': `${url}#site`, name: 'DiffFind', url, inLanguage: hl, publisher: { '@id': `${SITE}/#org` } },
       { '@type': 'WebPage', '@id': `${url}#page`, url, name: meta.title, description: meta.description, inLanguage: hl, isPartOf: { '@id': `${url}#site` } },
       app, ...faqNode,
@@ -198,7 +204,7 @@ export function renderPage(ctx, lang, page) {
     `<meta name="twitter:title" content="${esc(meta.title)}">`,
     `<meta name="twitter:description" content="${esc(meta.description)}">`,
     `<meta name="twitter:image" content="${og}">`,
-    `<script type="application/ld+json">${structuredData(lang, page, meta, body)}</script>`,
+    `<script type="application/ld+json">${structuredData(lang, page, meta, body, locale)}</script>`,
     `<link rel="stylesheet" href="/styles.css">`,
     `<script src="/analytics.js" defer></script>`,
     `<script src="/script.js" defer></script>`,
