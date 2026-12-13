@@ -1,0 +1,141 @@
+<!--meta
+{
+  "title": "Comparar dos comandos cURL | DiffFind",
+  "description": "Compara dos comandos cURL e identifica al instante los cambios en las respuestas de la API con un diff léxico y análisis semántico opcional con IA.",
+  "appName": "DiffFind Comparar cURL",
+  "breadcrumb": "Comparar cURL",
+  "lastmod": "2026-12-13"
+}
+-->
+    <section class="hero wrap feature-hero"><p class="eyebrow">FUNCIONES DE {{brand}}</p><h1>Compara dos comandos cURL y las respuestas de la API</h1><p class="hero-copy">Pega dos comandos cURL y {{brand}} ejecuta ambas solicitudes y compara las respuestas de la API que devuelven. Copia un comando desde tu terminal o desde las herramientas para desarrolladores del navegador, conserva el método, los encabezados y el cuerpo, y mira exactamente qué cambió, con un análisis opcional con IA de lo que significan los cambios.</p><div class="hero-actions"><a class="button" data-app-link data-app-input="curl" rel="nofollow" href="https://app.difffind.com/?inputType=curl">Comparar respuestas de cURL</a></div></section>
+    <section class="workflow section" id="how-it-works"><div class="wrap"><h2>Cómo funciona</h2><ol class="steps"><li><article><span>01</span><h3>Pega el primer comando cURL.</h3><p>Elige cURL como tipo de entrada y pega el comando del lado Antes.</p></article></li><li><article><span>02</span><h3>Pega el segundo comando cURL.</h3><p>Añade el comando del lado Después. Puede usar otra URL, otros encabezados, parámetros o carga útil.</p></article></li><li><article><span>03</span><h3>Ejecuta ambas solicitudes.</h3><p>{{brand}} envía cada solicitud y recoge las respuestas.</p></article></li><li><article><span>04</span><h3>Revisa las diferencias léxicas exactas.</h3><p>Inspecciona cada adición, eliminación y valor modificado entre las dos respuestas.</p></article></li><li><article><span>05</span><h3>Usa el análisis semántico opcional con IA.</h3><p>Pide una explicación del significado y del impacto de los cambios.</p></article></li></ol></div></section>
+    <section class="wrap section feature-examples"><form class="quick-diff" id="curlDemo" aria-labelledby="curlDemoTitle" data-example-before="curl -X GET &quot;https://jsonplaceholder.typicode.com/todos/1&quot; -H &quot;Accept: application/json&quot;" data-example-after="curl -X GET &quot;https://jsonplaceholder.typicode.com/todos/4&quot; -H &quot;Accept: application/json&quot;">
+        <div class="quick-diff-head"><h2 id="curlDemoTitle">Prueba una comparación rápida de cURL</h2><span class="quick-diff-tools"><button type="button" class="quick-link" id="curlExample">Cargar ejemplo</button><button type="button" class="quick-link" id="curlClear">Borrar</button></span></div>
+        <div class="quick-diff-grid">
+          <label><span class="quick-label"><i class="dot old"></i>ANTES</span><textarea id="curlBefore" rows="5" spellcheck="false" placeholder="Pega un comando curl"></textarea></label>
+          <label><span class="quick-label"><i class="dot new"></i>DESPUÉS</span><textarea id="curlAfter" rows="5" spellcheck="false" placeholder="Pega otro comando curl"></textarea></label>
+        </div>
+        <div class="quick-diff-actions"><button type="submit" class="button">Cargar y comparar <span aria-hidden="true">&rarr;</span></button><p class="quick-status" id="curlMsg" role="status" aria-live="polite"></p></div>
+        <p class="quick-note">Tus comandos se envían a la aplicación {{brand}} solo cuando haces clic en Cargar y comparar. La aplicación envía las solicitudes y compara las respuestas. No se guarda nada en esta página. La aplicación está disponible por ahora solo en inglés.</p>
+      </form>
+<script>
+(function () {
+  var form = document.getElementById('curlDemo');
+  if (!form) return;
+  var APP = ['localhost', '127.0.0.1'].indexOf(location.hostname) >= 0 ? 'http://localhost:3222' : 'https://app.difffind.com';
+  var beforeEl = document.getElementById('curlBefore');
+  var afterEl = document.getElementById('curlAfter');
+  var msg = document.getElementById('curlMsg');
+  function b64url(bytes) {
+    var bin = '';
+    for (var i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  async function encode(payload) {
+    var bytes = new TextEncoder().encode(JSON.stringify(payload));
+    if (typeof CompressionStream === 'function') {
+      var stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
+      return 'gz.' + b64url(new Uint8Array(await new Response(stream).arrayBuffer()));
+    }
+    return 'raw.' + b64url(bytes);
+  }
+  document.getElementById('curlExample').addEventListener('click', function () {
+    beforeEl.value = form.dataset.exampleBefore;
+    afterEl.value = form.dataset.exampleAfter;
+    msg.textContent = '';
+  });
+  document.getElementById('curlClear').addEventListener('click', function () {
+    beforeEl.value = '';
+    afterEl.value = '';
+    msg.textContent = '';
+    beforeEl.focus();
+  });
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    msg.textContent = '';
+    var before = beforeEl.value.trim();
+    var after = afterEl.value.trim();
+    if (!before || !after) { msg.textContent = 'Pega un comando curl en cada lado, o haz clic en Cargar ejemplo.'; return; }
+    try {
+      // Fragment, not query string: never sent to a server and cleared by the app once read.
+      window.location.assign(APP + '/#handoff=' + await encode({ v: 1, loader: 'curl', before: before, after: after }));
+    } catch (err) {
+      msg.textContent = 'No se pudieron preparar tus comandos.';
+    }
+  });
+})();
+</script></section>
+    <section class="wrap feature-usefulness" id="example"><h2>Ejemplo: comparar dos respuestas de API</h2><p>Este ejemplo compara dos solicitudes a una API de pruebas pública, <a href="https://jsonplaceholder.typicode.com/" rel="noopener">JSONPlaceholder</a>. La única diferencia entre los comandos es el ID del elemento. Las respuestas están simplificadas.</p>
+      <div class="curl-example">
+        <div><h3>Antes</h3><pre class="example-code" tabindex="0" aria-label="Primer comando cURL y su respuesta">$ curl -X GET "https://jsonplaceholder.typicode.com/todos/1" \
+    -H "Accept: application/json"
+
+{
+  "userId": 1,
+  "id": 1,
+  "title": "delectus aut autem",
+  "completed": false
+}</pre></div>
+        <div><h3>Después</h3><pre class="example-code" tabindex="0" aria-label="Segundo comando cURL y su respuesta">$ curl -X GET "https://jsonplaceholder.typicode.com/todos/4" \
+    -H "Accept: application/json"
+
+{
+  "userId": 1,
+  "id": 4,
+  "title": "et porro tempora",
+  "completed": true
+}</pre></div>
+      </div>
+      <h3>Qué informa la comparación</h3>
+      <ul class="check-list"><li><code>id</code> cambió de <code>1</code> a <code>4</code>.</li><li><code>title</code> cambió de <code>"delectus aut autem"</code> a <code>"et porro tempora"</code>.</li><li><code>completed</code> cambió de <code>false</code> a <code>true</code>.</li><li><code>userId</code> no cambió.</li></ul>
+      <p>Puedes cargar este ejemplo en el formulario de arriba con <strong>Cargar ejemplo</strong>.</p><div class="hero-actions mid-cta"><a class="button" data-app-link data-app-input="curl" rel="nofollow" href="https://app.difffind.com/?inputType=curl">Comparar respuestas de cURL</a></div></section>
+    <section class="wrap feature-usefulness" id="headers-params-body">
+      <h2>Compara encabezados, parámetros de consulta y cuerpos de solicitud</h2>
+      <p>Las comparaciones de cURL más útiles mantienen el mismo endpoint y cambian una parte de la solicitud. {{brand}} ejecuta ambos comandos y muestra en qué difieren las respuestas, para que veas qué cambia realmente un encabezado, un parámetro de consulta o un cuerpo de solicitud.</p>
+      <div class="feature-grid">
+        <article class="feature-card"><h3>Encabezados</h3><p>Compara la misma llamada con otro encabezado <code>Accept-Language</code>, otro rol de <code>Authorization</code> o otra versión de la API para ver cómo cambia la respuesta.</p></article>
+        <article class="feature-card"><h3>Parámetros de consulta</h3><p>Cambia <code>?page=1</code> por <code>?page=2</code>, añade un filtro o cambia un indicador de entorno y revisa exactamente qué campos se mueven.</p></article>
+        <article class="feature-card"><h3>Cuerpo de la solicitud</h3><p>Envía dos versiones de una carga JSON a un endpoint <code>POST</code> o <code>PATCH</code> y compara lo que devuelve la API en cada caso.</p></article>
+      </div>
+      <h3>Ejemplo ilustrativo: un encabezado modificado</h3>
+      <div class="curl-example">
+        <div>
+          <h3>Antes</h3>
+          <pre class="example-code" tabindex="0" aria-label="Comando cURL con un encabezado Accept-Language en inglés">$ curl "https://api.example.com/v1/plans/pro" \
+    -H "Accept-Language: en"
+
+{
+  "id": "pro",
+  "name": "Pro plan",
+  "currency": "USD",
+  "price": 29
+}</pre>
+        </div>
+        <div>
+          <h3>Después</h3>
+          <pre class="example-code" tabindex="0" aria-label="Comando cURL con un encabezado Accept-Language en alemán">$ curl "https://api.example.com/v1/plans/pro" \
+    -H "Accept-Language: de"
+
+{
+  "id": "pro",
+  "name": "Pro-Tarif",
+  "currency": "EUR",
+  "price": 27
+}</pre>
+        </div>
+      </div>
+      <p>La comparación informa de que <code>name</code>, <code>currency</code> y <code>price</code> cambiaron y de que <code>id</code> no cambió. Esta API y sus respuestas son inventadas, solo con fines ilustrativos.</p>
+    </section>
+    <section class="wrap feature-usefulness" id="lexical-semantic"><h2>Comparación léxica y semántica</h2>
+      <p>La <strong>comparación léxica</strong> identifica las adiciones, eliminaciones y valores modificados exactos entre las dos respuestas. Es determinista: las mismas entradas siempre producen el mismo resultado.</p>
+      <p>El <strong>análisis semántico</strong> explica qué significan los cambios, por ejemplo si un valor modificado es cosmético o es probable que afecte al comportamiento. Más información sobre la <a href="/semantic-diff/">comparación semántica</a>.</p>
+      <p>La comparación determinista sigue siendo la fuente de verdad. El análisis con IA es opcional y complementa el diff exacto; nunca lo reemplaza.</p></section>
+    <section class="wrap feature-usefulness" id="use-cases"><h2>Casos de uso</h2><ul class="check-list"><li>Comparar las respuestas de desarrollo y de producción.</li><li>Comparar versiones de una API.</li><li>Validar los cambios tras un despliegue.</li><li>Detectar problemas de regresión.</li><li>Comparar solicitudes con distintos encabezados, parámetros o cargas útiles.</li><li>Comparar respuestas JSON estructuradas con <a href="/json-compare/">Comparar JSON</a>.</li></ul></section>
+    <section class="wrap feature-usefulness" id="supported"><h2>Funciones de cURL compatibles</h2><ul class="check-list"><li>Solicitudes GET, POST, PUT, PATCH y DELETE</li><li>Encabezados</li><li>Autenticación, mediante encabezados como <code>Authorization</code></li><li>Parámetros de consulta en la URL</li><li>Cuerpos de solicitud JSON</li><li>Respuestas de API estructuradas</li></ul><p>La comparación de cURL admite definiciones completas de solicitudes HTTP. Si solo necesitas <a href="/url-compare/">comparar dos URL</a>, usa la comparación de URL. Para automatizar las comparaciones, consulta la <a href="/api-compare/">API REST y la comparación de API</a>.</p></section>
+    <section class="video wrap section" id="demo">
+      <div class="section-heading"><div><h2>Mira la comparación de cURL en acción</h2></div><p>Un recorrido rápido por cómo comparar dos solicitudes cURL y sus respuestas de API.</p></div>
+      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/GQC4ZfK61jw" title="Compara comandos cURL con DiffFind: video de demostración (en inglés)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    </section>
+    <section class="faq wrap section" id="faq"><h2>Preguntas frecuentes</h2><div class="faq-list"><div class="faq-item"><h3>¿Cómo comparo dos respuestas de cURL?</h3><p>Pega el primer comando cURL en el lado Antes y el segundo en el lado Después, y luego carga y compara. DiffFind envía ambas solicitudes y muestra todas las diferencias entre las dos respuestas.</p></div><div class="faq-item"><h3>¿Puede DiffFind comparar respuestas de API en JSON?</h3><p>Sí. Cuando una solicitud devuelve JSON, DiffFind informa de las adiciones, eliminaciones y valores modificados para que veas exactamente en qué difieren las dos respuestas.</p></div><div class="faq-item"><h3>¿Qué diferencia hay entre la comparación léxica y la semántica?</h3><p>La comparación léxica encuentra las diferencias exactas entre dos respuestas: qué se añadió, eliminó o modificó. El análisis semántico es un paso opcional con IA que explica qué significan esos cambios y cuánto importan.</p></div><div class="faq-item"><h3>¿Admite DiffFind encabezados y cuerpos de solicitud de cURL?</h3><p>Sí. Cada comando cURL conserva su propio método, encabezados y cuerpo de solicitud, así que puedes comparar solicitudes que difieren en encabezados, parámetros o cargas útiles.</p></div><div class="faq-item"><h3>¿Puedo comparar dos comandos cURL que solo difieren en un encabezado o un parámetro de consulta?</h3><p>Sí. Mantén la misma URL y cambia un encabezado, un parámetro de consulta o una parte del cuerpo. DiffFind ejecuta ambas solicitudes y muestra qué campos de las respuestas cambiaron como resultado.</p></div><div class="faq-item"><h3>¿Puedo comparar las respuestas de la API de desarrollo y de producción?</h3><p>Sí. Pega un comando cURL para tu endpoint de desarrollo y otro para producción, y compara las respuestas lado a lado.</p></div><div class="faq-item"><h3>¿Se necesita IA para comparar respuestas de cURL?</h3><p>No. La comparación léxica es determinista y funciona sin IA. El análisis semántico con IA es opcional y complementa el diff exacto.</p></div></div></section>
+    <section class="wrap feature-usefulness"><h2>Herramientas relacionadas</h2><p>¿Trabajas con cargas guardadas? Prueba <a href="/json-compare/">Comparar JSON</a> o <a href="/xml-compare/">Comparar XML</a>, o compara endpoints en vivo con <a href="/url-compare/">Comparar URL</a>. Para comparar el significado y no la redacción exacta, consulta <a href="/semantic-diff/">Diff semántico</a>. ¿Prefieres comparar en tu computadora? <a href="/desktop/">{{brand}} Desktop</a> para macOS y Windows se ejecuta de forma local y es gratuita; <a href="/desktop/download/">consulta las opciones de descarga</a>. También puedes abrir directamente la <a href="https://app.difffind.com/" rel="nofollow">aplicación DiffFind</a>.</p></section>
+    <section class="closing wrap"><div><p class="eyebrow">PRUÉBALO CON TUS PROPIOS COMANDOS cURL</p><h2>Compara dos comandos cURL.</h2></div><a class="button" data-app-link data-app-input="curl" rel="nofollow" href="https://app.difffind.com/?inputType=curl">Comparar respuestas de cURL →</a></section>

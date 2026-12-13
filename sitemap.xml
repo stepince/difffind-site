@@ -72,7 +72,24 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/pdf-compare/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/pdf-compare/"/>
   </url>
-  <url><loc>https://difffind.com/excel-compare/</loc><lastmod>2026-10-19</lastmod></url>
+  <url><loc>https://difffind.com/excel-compare/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/excel-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/excel-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/excel-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/excel-compare/"/>
+  </url>
+  <url><loc>https://difffind.com/es/excel-compare/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/excel-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/excel-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/excel-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/excel-compare/"/>
+  </url>
+  <url><loc>https://difffind.com/pt-br/excel-compare/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/excel-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/excel-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/excel-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/excel-compare/"/>
+  </url>
   <url><loc>https://difffind.com/google-sheets-compare/</loc><lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/google-sheets-compare/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/google-sheets-compare/"/>
@@ -235,17 +252,187 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/url-compare/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/url-compare/"/>
   </url>
-  <url><loc>https://difffind.com/curl-compare/</loc><lastmod>2026-10-30</lastmod></url>
-  <url><loc>https://difffind.com/api-compare/</loc><lastmod>2026-10-30</lastmod></url>
-  <url><loc>https://difffind.com/semantic-search/</loc><lastmod>2026-10-06</lastmod></url>
-  <url><loc>https://difffind.com/document-compare/</loc><lastmod>2026-10-06</lastmod></url>
-  <url><loc>https://difffind.com/semantic-document-search/</loc><lastmod>2026-10-06</lastmod></url>
-  <url><loc>https://difffind.com/diffchecker-alternative/</loc><lastmod>2026-10-06</lastmod></url>
+  <url><loc>https://difffind.com/curl-compare/</loc><lastmod>2026-10-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/curl-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/curl-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/curl-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/curl-compare/"/>
+  </url>
+  <url><loc>https://difffind.com/es/curl-compare/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/curl-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/curl-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/curl-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/curl-compare/"/>
+  </url>
+  <url><loc>https://difffind.com/pt-br/curl-compare/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/curl-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/curl-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/curl-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/curl-compare/"/>
+  </url>
+  <url><loc>https://difffind.com/api-compare/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/api-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/api-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/api-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/api-compare/"/>
+  </url>
+  <url><loc>https://difffind.com/es/api-compare/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/api-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/api-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/api-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/api-compare/"/>
+  </url>
+  <url><loc>https://difffind.com/pt-br/api-compare/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/api-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/api-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/api-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/api-compare/"/>
+  </url>
+  <url><loc>https://difffind.com/semantic-search/</loc><lastmod>2026-10-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/semantic-search/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/semantic-search/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/semantic-search/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/semantic-search/"/>
+  </url>
+  <url><loc>https://difffind.com/es/semantic-search/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/semantic-search/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/semantic-search/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/semantic-search/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/semantic-search/"/>
+  </url>
+  <url><loc>https://difffind.com/pt-br/semantic-search/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/semantic-search/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/semantic-search/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/semantic-search/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/semantic-search/"/>
+  </url>
+  <url><loc>https://difffind.com/document-compare/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/document-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/document-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/document-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/document-compare/"/>
+  </url>
+  <url><loc>https://difffind.com/es/document-compare/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/document-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/document-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/document-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/document-compare/"/>
+  </url>
+  <url><loc>https://difffind.com/pt-br/document-compare/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/document-compare/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/document-compare/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/document-compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/document-compare/"/>
+  </url>
+  <url><loc>https://difffind.com/semantic-document-search/</loc><lastmod>2026-10-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/semantic-document-search/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/semantic-document-search/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/semantic-document-search/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/semantic-document-search/"/>
+  </url>
+  <url><loc>https://difffind.com/es/semantic-document-search/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/semantic-document-search/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/semantic-document-search/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/semantic-document-search/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/semantic-document-search/"/>
+  </url>
+  <url><loc>https://difffind.com/pt-br/semantic-document-search/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/semantic-document-search/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/semantic-document-search/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/semantic-document-search/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/semantic-document-search/"/>
+  </url>
+  <url><loc>https://difffind.com/diffchecker-alternative/</loc><lastmod>2026-10-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/diffchecker-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/diffchecker-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/diffchecker-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/diffchecker-alternative/"/>
+  </url>
+  <url><loc>https://difffind.com/es/diffchecker-alternative/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/diffchecker-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/diffchecker-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/diffchecker-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/diffchecker-alternative/"/>
+  </url>
+  <url><loc>https://difffind.com/pt-br/diffchecker-alternative/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/diffchecker-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/diffchecker-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/diffchecker-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/diffchecker-alternative/"/>
+  </url>
   <url><loc>https://difffind.com/legal-document-comparison/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://difffind.com/financial-document-comparison/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://difffind.com/accounting-document-comparison/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://difffind.com/self-hosted.html</loc><lastmod>2026-10-21</lastmod></url>
-  <url><loc>https://difffind.com/chrome-extension/</loc><lastmod>2026-10-06</lastmod></url>
-  <url><loc>https://difffind.com/desktop/</loc><lastmod>2026-10-25</lastmod></url>
-  <url><loc>https://difffind.com/desktop/download/</loc><lastmod>2026-10-21</lastmod></url>
+  <url><loc>https://difffind.com/self-hosted.html</loc><lastmod>2026-10-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/self-hosted.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/self-hosted.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/self-hosted.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/self-hosted.html"/>
+  </url>
+  <url><loc>https://difffind.com/es/self-hosted.html</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/self-hosted.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/self-hosted.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/self-hosted.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/self-hosted.html"/>
+  </url>
+  <url><loc>https://difffind.com/pt-br/self-hosted.html</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/self-hosted.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/self-hosted.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/self-hosted.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/self-hosted.html"/>
+  </url>
+  <url><loc>https://difffind.com/chrome-extension/</loc><lastmod>2026-10-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/chrome-extension/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/chrome-extension/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/chrome-extension/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/chrome-extension/"/>
+  </url>
+  <url><loc>https://difffind.com/es/chrome-extension/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/chrome-extension/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/chrome-extension/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/chrome-extension/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/chrome-extension/"/>
+  </url>
+  <url><loc>https://difffind.com/pt-br/chrome-extension/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/chrome-extension/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/chrome-extension/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/chrome-extension/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/chrome-extension/"/>
+  </url>
+  <url><loc>https://difffind.com/desktop/</loc><lastmod>2026-10-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/desktop/"/>
+  </url>
+  <url><loc>https://difffind.com/es/desktop/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/desktop/"/>
+  </url>
+  <url><loc>https://difffind.com/pt-br/desktop/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/desktop/"/>
+  </url>
+  <url><loc>https://difffind.com/desktop/download/</loc><lastmod>2026-10-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/desktop/download/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/desktop/download/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/desktop/download/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/desktop/download/"/>
+  </url>
+  <url><loc>https://difffind.com/es/desktop/download/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/desktop/download/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/desktop/download/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/desktop/download/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/desktop/download/"/>
+  </url>
+  <url><loc>https://difffind.com/pt-br/desktop/download/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://difffind.com/desktop/download/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://difffind.com/es/desktop/download/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://difffind.com/pt-br/desktop/download/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://difffind.com/desktop/download/"/>
+  </url>
 </urlset>
