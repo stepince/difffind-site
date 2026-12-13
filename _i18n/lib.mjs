@@ -227,7 +227,7 @@ ${LICENSE_COMMENT}
 ${body}
   </main>
   ${footerNav}${related}
-  <footer class="wrap"><a href="${home}" aria-label="${esc(locale.footer.backToTop)}"><img src="/assets/difffind-wordmark.png" alt="DiffFind" width="1184" height="331"></a><p>${escText(locale.footer.tagline)}</p><span>© <span id="year">2026</span> <span class="brand-name">DiffFind</span> &middot; <a href="/privacy.html" lang="en" hreflang="en">${escText(locale.footer.privacy)}</a> &middot; <a href="/terms.html" lang="en" hreflang="en">${escText(locale.footer.terms)}</a></span></footer>
+  <footer class="wrap"><a href="${home}" aria-label="${esc(locale.homeAria)}"><img src="/assets/difffind-wordmark.png" alt="DiffFind" width="1184" height="331"></a><p>${escText(locale.footer.tagline)}</p><span>© <span id="year">2026</span> <span class="brand-name">DiffFind</span> &middot; <a href="/privacy.html" lang="en" hreflang="en">${escText(locale.footer.privacy)}</a> &middot; <a href="/terms.html" lang="en" hreflang="en">${escText(locale.footer.terms)}</a></span></footer>
   <p class="wrap app-language-note">${escText(locale.footer.appNote)}</p>
 </body>
 </html>
