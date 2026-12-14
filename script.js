@@ -333,3 +333,19 @@ if (pdfQuick) {
     }
   });
 }
+
+// "Featured on" badge strip: the page lists each directory link once. To loop the strip without a gap, build a second,
+// purely visual copy here. The copy has no links, is hidden from assistive technology, and is skipped entirely when
+// the visitor prefers reduced motion (the strip then stays a static, wrapped list).
+document.querySelectorAll('.submitstorm-badges-track').forEach(track => {
+  if (track.classList.contains('is-looping') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  [...track.children].forEach(item => {
+    const copy = document.createElement('span');
+    copy.className = 'submitstorm-clone';
+    copy.setAttribute('aria-hidden', 'true');
+    copy.innerHTML = item.innerHTML;
+    copy.querySelectorAll('img').forEach(img => img.setAttribute('alt', ''));
+    track.append(copy);
+  });
+  track.classList.add('is-looping');
+});

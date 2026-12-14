@@ -53,6 +53,13 @@ check('meta refresh on a localized page is reported', s => s.edit('es/index.html
 check('wrong selector target is reported', s => s.edit('es/pdf-compare/index.html', h => h.replace(/(<a href=")\/pdf-compare\/(" lang="en")/, '$1/$2')), /selector link for en is/);
 check('stale generated output is reported', s => s.edit('es/index.html', h => h + '\n<!-- hand edit -->'), /es\/index\.html: is stale or missing/);
 
+// Outbound-link hygiene: promotional directory links stay nofollow, are listed once, and cannot be reintroduced unqualified.
+check('directory link without nofollow is reported', s => s.edit('index.html', h => h.replace('<a href="https://fazier.com" target="_blank" rel="nofollow noopener"', '<a href="https://fazier.com" target="_blank" rel="noopener"')), /index\.html: directory link https:\/\/fazier\.com must have rel="nofollow"/);
+check('unqualified directory link on a localized homepage is reported', s => s.edit('es/index.html', h => h.replace('<a href="https://twelve.tools" target="_blank" rel="nofollow noopener"', '<a href="https://twelve.tools" target="_blank" rel="noopener"')), /es\/index\.html: directory link https:\/\/twelve\.tools must have rel="nofollow"/);
+check('duplicate clickable directory anchor is reported', s => s.edit('index.html', h => h.replace('</div>\n</section>\n<div class="wrap"', '<a href="https://fazier.com" target="_blank" rel="nofollow noopener" aria-hidden="true" tabindex="-1">x</a></div>\n</section>\n<div class="wrap"')), /directory link https:\/\/fazier\.com appears more than once|hidden or untabbable duplicate anchor/);
+check('new promotional link outside the directory block is reported', s => s.edit('pdf-compare/index.html', h => h.replace('</main>', '<p><a href="https://new-directory.example/listing" rel="noopener">Listed</a></p></main>')), /pdf-compare\/index\.html: external link https:\/\/new-directory\.example\/listing is outside the directory block/);
+check('nofollow on an internal link is reported', s => s.edit('pdf-compare/index.html', h => h.replace('<a href="/text-compare/">', '<a href="/text-compare/" rel="nofollow">')), /pdf-compare\/index\.html: internal link \/text-compare\/ must not be nofollow/);
+
 test('a second language rolls out with only config, locale and content files', () => {
   const s = scratch([...ENABLED, 'de']);
   try {
