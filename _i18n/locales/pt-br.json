@@ -23,8 +23,6 @@
     "semantic-search": "Busca semântica",
     "pdf-compare": "Comparação de PDF",
     "excel-compare": "Comparação de Excel",
-    "google-sheets-compare": "Comparar Google Sheets",
-    "google-docs-compare": "Comparar Google Docs",
     "google-drive-compare": "Comparar Google Drive",
     "word-compare": "Comparação de Word",
     "json-compare": "Comparar JSON",
@@ -35,7 +33,6 @@
     "curl-compare": "Comparar cURL",
     "api-compare": "Comparar APIs",
     "document-compare": "Comparação de documentos",
-    "semantic-document-search": "Busca semântica em documentos",
     "diffchecker-alternative": "Alternativa ao Diffchecker",
     "chrome-extension": "Extensão do Chrome",
     "desktop": "Desktop"

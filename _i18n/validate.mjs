@@ -4,7 +4,7 @@
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { resolve, dirname, posix, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, APP_URL, LANGUAGES, CORE_PAGES } from './config.mjs';
+import { SITE, APP_URL, LANGUAGES, CORE_PAGES, RETIRED_PAGES } from './config.mjs';
 import { PAGES } from './pages.mjs';
 import { makeCtx, generate, equivalents, pageUrl, outputFile, pageByKey, contentFile, parseContent, loadLocale, selectorTarget, localizedOutputs, DEFAULT_LANG } from './lib.mjs';
 
@@ -60,7 +60,7 @@ export function validateSite(ctx = makeCtx()) {
   const expectedLocalized = new Set(localizedOutputs(ctx));
   for (const lang of ctx.enabled) {
     const walk = dir => exists(dir) ? readdirSync(abs(dir)).flatMap(n => statSync(abs(`${dir}/${n}`)).isDirectory() ? walk(`${dir}/${n}`) : [`${dir}/${n}`]) : [];
-    for (const f of walk(lang)) if (!expectedLocalized.has(f)) err(`orphan:${f}`, 'file under a language directory that is not a generated page');
+    for (const f of walk(lang)) if (!expectedLocalized.has(f) && !RETIRED_PAGES.some(k => f === `${lang}/${k}/index.html`)) err(`orphan:${f}`, 'file under a language directory that is not a generated page');
   }
 
   // ---- 2. generated files are current -------------------------------------------------
