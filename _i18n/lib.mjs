@@ -118,7 +118,7 @@ function structuredData(lang, page, meta, body, locale) {
   const hl = LANGUAGES[lang].hreflang;
   const faq = faqItems(body);
   const faqNode = faq.length ? [{ '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: hl, mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : [];
-  const app = { '@type': 'SoftwareApplication', ...(page.key === 'home' ? {} : { '@id': `${url}#app` }), name: meta.appName || 'DiffFind', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', url: `${APP_URL}/`, description: meta.description, ...(meta.featureList ? { featureList: meta.featureList } : {}) };
+  const app = { '@type': 'SoftwareApplication', ...(page.key === 'home' ? {} : { '@id': `${url}#app` }), name: meta.appName || 'DiffFind', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', url: `${APP_URL}/`, description: meta.description, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, ...(meta.featureList ? { featureList: meta.featureList } : {}) };
   let graph;
   if (page.key === 'home') {
     graph = [
