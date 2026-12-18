@@ -12,7 +12,7 @@ const tags = (html, name) => [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, '
 const attr = (tag, name) => { const m = new RegExp(`\\s${name}=(?:"([^"]*)"|'([^']*)')`, 'i').exec(tag); return m ? (m[1] ?? m[2]) : null; };
 const headOf = html => html.slice(0, html.indexOf('</head>'));
 const mainOf = html => { const m = /<main\b[^>]*>([\s\S]*)<\/main>/.exec(html); return m ? m[1] : ''; };
-const stripNoise = html => html.replace(/<!--[\s\S]*?-->/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<section class="submitstorm-badges"[\s\S]*?<\/section>/g, '');
+const stripNoise = html => html.replace(/<!--[\s\S]*?-->/g, '').replace(/<style[\s\S]*?<\/style>/g, '');
 const count = (html, re) => (html.match(re) || []).length;
 const ids = html => [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]).sort();
 const headings = html => [...html.matchAll(/<h([123])\b[^>]*>([\s\S]*?)<\/h\1>/g)].map(m => m[2].replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim());
@@ -27,10 +27,8 @@ const ENGLISH_STOPWORDS = new Set(['the', 'and', 'with', 'your', 'you', 'for', '
 // Case-sensitive on purpose: Spanish "todo" is a normal word.
 const PLACEHOLDER = /\b(TODO|TBD|FIXME|PLACEHOLDER|TRANSLATE ME|XXX)\b|lorem ipsum|\[\[|\{\{(?!brand\}\})/;
 const REDIRECT_APIS = /navigator\.languages?\b|Accept-Language|geolocation|resolvedOptions\(\)\.locale|\.userLanguage|\.browserLanguage/;
-// Outbound-link hygiene. Third-party directory/listing badges live in one marked block of the English homepage
-// (copied into the localized homepages). Every link there must be nofollow; a link that is paid for must also say
-// "sponsored". Any other external host must be on this list, so a new promotional link cannot slip in unqualified.
-const DIRECTORY_BLOCK = /<!-- BEGIN SubmitStorm badges[\s\S]*?<!-- END SubmitStorm badges -->/;
+// Outbound-link hygiene. The homepage no longer carries third-party directory badges. Any external host must be on
+// this list, so a new promotional link cannot slip in unqualified.
 const EXTERNAL_ALLOWED = new Set(['app.difffind.com', 'doculocate.com', 'chromewebstore.google.com', 'en.wikipedia.org', 'spec.openapis.org', 'curl.se', 'jsonplaceholder.typicode.com']);
 const hostOf = href => { try { return new URL(href).host.replace(/^www\./, ''); } catch { return null; } };
 
@@ -227,26 +225,13 @@ export function validateSite(ctx = makeCtx()) {
   // ---- 7. outbound link hygiene --------------------------------------------------------
   for (const { rel, page } of published) {
     const src = html.get(rel);
-    const block = DIRECTORY_BLOCK.exec(src)?.[0] ?? '';
-    const outside = block ? src.replace(block, '') : src;
     const relTokens = t => (attr(t, 'rel') || '').toLowerCase().split(/\s+/).filter(Boolean);
-    // directory links: qualified, and listed once
-    const seen = new Set();
-    for (const t of tags(block, 'a')) {
-      const href = attr(t, 'href'); if (!href) continue;
-      const r = relTokens(t);
-      if (!r.includes('nofollow')) err(rel, `directory link ${href} must have rel="nofollow" (add "sponsored" if it is paid)`);
-      if (!r.includes('noopener')) err(rel, `directory link ${href} must keep rel="noopener"`);
-      if (seen.has(href)) err(rel, `directory link ${href} appears more than once as a clickable anchor`);
-      seen.add(href);
-      if (/\saria-hidden=|\stabindex="-1"/.test(t)) err(rel, `directory link ${href} is a hidden or untabbable duplicate anchor; looping copies must not be links`);
-    }
     // any other external link must be known and editorial/own-product
-    for (const t of tags(outside, 'a')) {
+    for (const t of tags(src, 'a')) {
       const href = attr(t, 'href');
       if (!href || !/^https?:\/\//i.test(href)) continue;
       const h = hostOf(href);
-      if (h && !h.endsWith('difffind.com') && !EXTERNAL_ALLOWED.has(h)) err(rel, `external link ${href} is outside the directory block and not on the allowed list; put promotional links in the block (nofollow) or allow the host deliberately`);
+      if (h && !h.endsWith('difffind.com') && !EXTERNAL_ALLOWED.has(h)) err(rel, `external link ${href} is not on the allowed list; allow the host deliberately or remove the link`);
     }
     // internal links must stay crawlable
     for (const t of tags(src, 'a')) {

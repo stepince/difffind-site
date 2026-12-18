@@ -5,7 +5,6 @@
   "orgDescription": "A DiffFind cria software de comparação que mostra o que mudou em textos, documentos, PDFs, APIs e dados estruturados, usando um diff determinístico e análise semântica com IA.",
   "wordmarkAlt": "DiffFind — comparação de documentos e textos com IA",
   "openApp": "Abrir",
-  "badgesLabel": "Destaque em",
   "nav": {
     "aria": "Navegação principal",
     "features": "Recursos",

@@ -138,12 +138,6 @@ function structuredData(lang, page, meta, body, locale) {
 }
 
 // ---------- page rendering ----------
-function englishBlock(ctx, startMarker, endMarker) {
-  const src = read(ctx, 'index.html');
-  const a = src.indexOf(startMarker), b = src.indexOf(endMarker);
-  if (a < 0 || b < 0) throw new Error(`index.html: cannot find ${startMarker}`);
-  return src.slice(a, b + endMarker.length);
-}
 const LICENSE_COMMENT = `<!--!
   Copyright (c) 2026 Stephen Ince
   All rights reserved.
@@ -153,14 +147,7 @@ const LICENSE_COMMENT = `<!--!
 -->`;
 
 function expandTokens(ctx, lang, locale, html) {
-  let out = html.replaceAll('{{brand}}', BRAND);
-  if (out.includes('<!--@badges-->')) {
-    const badges = englishBlock(ctx, '<!-- BEGIN SubmitStorm badges', '<!-- END SubmitStorm badges -->')
-      .replace('aria-label="Featured on"', `aria-label="${esc(locale.badgesLabel)}"`)
-      .replace('<p class="submitstorm-badges-label">Featured on</p>', `<p class="submitstorm-badges-label">${escText(locale.badgesLabel)}</p>`);
-    out = out.replace('<!--@badges-->', () => badges);
-  }
-  return out;
+  return html.replaceAll('{{brand}}', BRAND);
 }
 
 export function renderPage(ctx, lang, page) {
