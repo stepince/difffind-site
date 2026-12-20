@@ -8,7 +8,7 @@ for (const [file, url] of Object.entries(pages)) {
   const html = await read(file);
   assert.ok(html.includes(`<link rel="canonical" href="${url}">`), `${file} canonical`);
   assert.ok(/<title>[^<]+<\/title>/.test(html) && html.includes('name="description"') && html.includes('property="og:title"'), `${file} metadata`);
-  assert.ok(html.includes('"@type":"SoftwareApplication"'), `${file} structured data`);
+  assert.ok(html.includes('"@type":"WebPage"'), `${file} structured data`);
   const ld = /<script type="application\/ld\+json">(.*?)<\/script>/s.exec(html);
   JSON.parse(ld[1]);
   assert.ok((await read('sitemap.xml')).includes(`<loc>${url}</loc>`), `${file} sitemap`);
