@@ -111,7 +111,7 @@ export function faqItems(body) {
 // Same entity (@id) as the Organization in the English index.html.
 function organizationNode(description) {
   const email = 'contact@difffind.com';
-  return { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'DiffFind', url: `${SITE}/`, logo: `${SITE}/assets/difffind-icon.png`, description, email, contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email } };
+  return { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'DiffFind', url: `${SITE}/`, logo: `${SITE}/assets/difffind-icon.png`, sameAs: ['https://www.linkedin.com/company/difffind/', 'https://github.com/support-difffind'], description, email, contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email } };
 }
 function structuredData(lang, page, meta, body, locale) {
   const url = pageUrl(lang, page);
