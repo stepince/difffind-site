@@ -29,7 +29,7 @@ const PLACEHOLDER = /\b(TODO|TBD|FIXME|PLACEHOLDER|TRANSLATE ME|XXX)\b|lorem ips
 const REDIRECT_APIS = /navigator\.languages?\b|Accept-Language|geolocation|resolvedOptions\(\)\.locale|\.userLanguage|\.browserLanguage/;
 // Outbound-link hygiene. The homepage no longer carries third-party directory badges. Any external host must be on
 // this list, so a new promotional link cannot slip in unqualified.
-const EXTERNAL_ALLOWED = new Set(['app.difffind.com', 'doculocate.com', 'chromewebstore.google.com', 'en.wikipedia.org', 'spec.openapis.org', 'curl.se', 'jsonplaceholder.typicode.com']);
+const EXTERNAL_ALLOWED = new Set(['app.difffind.com', 'doculocate.com', 'linkedin.com', 'chromewebstore.google.com', 'en.wikipedia.org', 'spec.openapis.org', 'curl.se', 'jsonplaceholder.typicode.com']);
 const hostOf = href => { try { return new URL(href).host.replace(/^www\./, ''); } catch { return null; } };
 
 export function validateSite(ctx = makeCtx()) {

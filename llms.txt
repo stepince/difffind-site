@@ -20,6 +20,7 @@
 - [Semantic Search](https://difffind.com/semantic-search/)
 
 ## More
+- [About DiffFind](https://difffind.com/about/): what DiffFind is, who builds it, how it handles data
 - [Diffchecker Alternative](https://difffind.com/diffchecker-alternative/)
 - [DiffFind Launcher Chrome extension](https://difffind.com/chrome-extension/)
 - [DiffFind Desktop](https://difffind.com/desktop/): local desktop app for macOS and Windows free to use

@@ -28,6 +28,8 @@ export const PAGES = [
   feature('chrome-extension', '2026-10-06'),
   { key: 'desktop', path: '/desktop/', source: 'desktop/index.html', lastmod: '2026-10-25', mainClass: 'feature-page', sitemap: true },
   { key: 'desktop-download', path: '/desktop/download/', source: 'desktop/download/index.html', lastmod: '2026-10-21', mainClass: 'feature-page', sitemap: true },
+  // About page: English only, in the sitemap, linked from every footer.
+  { key: 'about', path: '/about/', source: 'about/index.html', lastmod: '2026-12-20', mainClass: '', sitemap: true },
   // Legal pages: English only, not in the sitemap, but they still get the language selector.
   { key: 'privacy', path: '/privacy.html', source: 'privacy.html', mainClass: '', sitemap: false },
   { key: 'terms', path: '/terms.html', source: 'terms.html', mainClass: '', sitemap: false },
