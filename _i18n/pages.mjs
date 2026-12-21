@@ -5,7 +5,7 @@
 const feature = (slug, lastmod, extra = {}) => ({ key: slug, path: `/${slug}/`, source: `${slug}/index.html`, lastmod, mainClass: 'feature-page', sitemap: true, ...extra });
 
 export const PAGES = [
-  { key: 'home', path: '/', source: 'index.html', lastmod: '2026-12-05', mainClass: '', sitemap: true },
+  { key: 'home', path: '/', source: 'index.html', lastmod: '2026-12-21', mainClass: '', sitemap: true },
   feature('text-compare', '2026-12-05'),
   feature('semantic-diff', '2026-10-19'),
   feature('pdf-compare', '2026-10-19', { ogImage: 'assets/app-preview-pdf.png' }),
@@ -29,7 +29,7 @@ export const PAGES = [
   { key: 'desktop', path: '/desktop/', source: 'desktop/index.html', lastmod: '2026-10-25', mainClass: 'feature-page', sitemap: true },
   { key: 'desktop-download', path: '/desktop/download/', source: 'desktop/download/index.html', lastmod: '2026-10-21', mainClass: 'feature-page', sitemap: true },
   // About page: English only, in the sitemap, linked from every footer.
-  { key: 'about', path: '/about/', source: 'about/index.html', lastmod: '2026-12-20', mainClass: '', sitemap: true },
+  { key: 'about', path: '/about/', source: 'about/index.html', lastmod: '2026-12-21', mainClass: '', sitemap: true },
   // Legal pages: English only, not in the sitemap, but they still get the language selector.
   { key: 'privacy', path: '/privacy.html', source: 'privacy.html', mainClass: '', sitemap: false },
   { key: 'terms', path: '/terms.html', source: 'terms.html', mainClass: '', sitemap: false },
