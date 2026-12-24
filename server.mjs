@@ -13,11 +13,6 @@ createServer(async (req, res) => {
     if (/^\/semantic-find(?:\/|\/index\.html)?$/.test(path)) {
       res.writeHead(301, { Location: '/semantic-search/' }).end(); return;
     }
-    const retired = path.match(/^(\/(?:es|pt-br))?\/(accounting-document-comparison|google-docs-compare|google-sheets-compare|semantic-document-search)(?:\/|\/index\.html)?$/);
-    if (retired) {
-      const target = { 'accounting-document-comparison': 'financial-document-comparison', 'google-docs-compare': 'google-drive-compare', 'google-sheets-compare': 'google-drive-compare', 'semantic-document-search': 'semantic-search' }[retired[2]];
-      res.writeHead(301, { Location: `${retired[1] || ''}/${target}/` }).end(); return;
-    }
     const featureRoute = /^\/(semantic-diff|semantic-search|text-compare|pdf-compare|excel-compare|word-compare|json-compare|yaml-compare|xml-compare|csv-compare|url-compare|curl-compare|api-compare|document-compare|diffchecker-alternative|legal-document-comparison|financial-document-comparison|google-drive-compare|chrome-extension|desktop|desktop\/download)(?:\/|\/index\.html)?$/.exec(path);
     // Localized pages (/es/, ...) are generated files; serve directory indexes like GitHub Pages.
     const localizedRoute = /^\/[a-z-]+(?:\/[^.]*)?$/.test(path) ? path.replace(/\/?$/, '/') + 'index.html' : null;

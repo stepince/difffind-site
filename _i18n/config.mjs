@@ -30,6 +30,3 @@ export const CORE_PAGES = ['home', 'semantic-diff', 'url-compare', 'pdf-compare'
 export const MENU_ORDER = ['text-compare', 'semantic-diff', 'semantic-search', 'pdf-compare', 'excel-compare', 'google-drive-compare', 'word-compare', 'json-compare', 'yaml-compare', 'xml-compare', 'csv-compare', 'url-compare', 'curl-compare', 'document-compare', 'api-compare', 'diffchecker-alternative'];
 export const FOOTER_ORDER = ['text-compare', 'semantic-diff', 'semantic-search', 'pdf-compare', 'excel-compare', 'google-drive-compare', 'word-compare', 'json-compare', 'yaml-compare', 'xml-compare', 'csv-compare', 'url-compare', 'curl-compare', 'api-compare', 'document-compare', 'diffchecker-alternative', 'chrome-extension', 'desktop'];
 
-// Retired page keys: the English page and each language keep a tiny meta-refresh stub so old links and
-// indexed URLs still land on the merged page. Not in the sitemap; the validator allows these files.
-export const RETIRED_PAGES = ['accounting-document-comparison', 'google-docs-compare', 'google-sheets-compare', 'semantic-document-search'];
